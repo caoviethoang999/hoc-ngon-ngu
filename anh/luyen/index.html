@@ -392,7 +392,7 @@ const nowMin = () => Math.round(Date.now() / 6e4);
 const ART = "https://claude.ai/" + "artifact/";
 const LANGS = {
   jp:{name:"Tiếng Nhật", nat:"日本語", stamp:"日", code:"ja", c:"var(--jp)", levels:["N5","N4","N3","N2","N1"], lvName:x => x, def:["N5"],
-      tools:[["TM6sztssvGavUsnxxj37gS","Nihongo N5 N4 N3","Bảng kana, phát âm, ngữ pháp, 250 bài tập"],["L6SnwB8dkaHgfXxGaDQLwa","Kho từ vựng, kanji, ngữ pháp","3.526 từ, 2.211 kanji, 730 mẫu N5–N1"],["DonhSSWpNAJBiiGR5isr4o","Luyện viết Kana Kanji","Viết tay, chấm từng nét"],["S5GPfiWGmxbjFY2R6tsDwi","Kế hoạch 30 ngày N5 + N4","Lịch học theo ngày"]]},
+      tools:[["TM6sztssvGavUsnxxj37gS","Nihongo N5 → N1","Bảng kana, phát âm, ngữ pháp N5–N1, 350 bài tập"],["L6SnwB8dkaHgfXxGaDQLwa","Kho từ vựng, kanji, ngữ pháp","3.526 từ, 2.211 kanji, 730 mẫu N5–N1"],["DonhSSWpNAJBiiGR5isr4o","Luyện viết Kana Kanji","Viết tay, chấm từng nét"],["S5GPfiWGmxbjFY2R6tsDwi","Kế hoạch 30 ngày N5 + N4","Lịch học theo ngày"]]},
   kr:{name:"Tiếng Hàn", nat:"한국어", stamp:"한", code:"ko", c:"var(--kr)", levels:["1","2","3","4","5","6"], lvName:x => "Cấp " + x, def:["1","2"],
       tools:[["Nn2Y2LRdVpRqXnYXb3HW8s","Ngữ pháp và từ vựng tiếng Hàn","337 mẫu, 11.026 từ, chia động từ, phát âm"],["YNwTPA4h31FidC5H3yc9D5","Luyện viết Hangeul","Viết theo thứ tự nét"],["BJ1MTN4sGhmLfDxmqzF8PA","Lộ trình đến TOPIK 6","6 cấp, điểm cổng, lịch học"],["VYkkFF9mKz9MmED2WaUTTs","Kế hoạch 30 ngày TOPIK I","Lịch học theo ngày"]]},
   en:{name:"Tiếng Anh", nat:"English", stamp:"A", code:"en", c:"var(--en)", levels:["A1","A2","B1","B2","C1","C2","IELTS","TOEIC","IT"], lvName:x => x === "IT" ? "IT & công việc" : x, def:["A1","A2"],
