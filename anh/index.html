@@ -64,7 +64,9 @@ footer{margin-top:24px;color:var(--mute);font-size:13px}
     btn.onclick = async () => { if(!ev) return; ev.prompt(); const r = await ev.userChoice; if(r.outcome === "accepted"){ btn.hidden = true; txt.textContent = "Đã cài. Mở từ biểu tượng trên màn hình chính."; } ev = null; };
     addEventListener("appinstalled", () => { btn.hidden = true; });
     if("serviceWorker" in navigator){
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.register("sw.js").then(r => r.update().catch(() => {})).catch(() => {});
+      let had = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if(had) location.reload(); had = true; });
       navigator.serviceWorker.addEventListener("message", e => {
         const d = e.data || {}; if(!d.total) return;
         cache.innerHTML = d.have >= d.total ? '<span class="ok">Đã lưu đủ dữ liệu: dùng được khi không có mạng.</span>' : "Đang lưu dữ liệu để dùng không cần mạng: " + d.have + "/" + d.total + " tệp…";
