@@ -216,6 +216,17 @@ body{font-size:16px}
 .opt{min-height:48px;border-width:1.5px}
 #vPos,#vTop{flex:1 1 150px!important}
 input[type=checkbox]{width:20px;height:20px}
+
+/* bố cục: ô tìm lên đầu, cấp nằm một hàng */
+.app{padding-top:16px}
+#v-grammar h1,#v-vocab h1{margin-bottom:10px}
+.tim .search{flex:1 1 100%;min-height:52px}
+.gt{margin:0 0 4px}
+.gt summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:600;color:var(--accent)}
+.gt summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.gt[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.gt .lead{margin:0 0 12px}
+@media (max-width:859px){#gLv,#vLv{display:flex;flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none;min-width:calc(100% + 32px);max-width:calc(100% + 32px)}#gLv button,#vLv button{flex:none}#gCats{margin-bottom:4px}}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../nhan-vo.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1f4fbf"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Hàn"><script src="../offline.js"></script></head>
 <body>
@@ -236,7 +247,9 @@ input[type=checkbox]{width:20px;height:20px}
 
 <section class="view" id="v-grammar">
   <h1>Ngữ pháp</h1>
-  <p class="lead">337 mẫu ngữ pháp từ sơ cấp đến cao cấp, theo số lượng của chuẩn quốc tế: Sơ cấp 1–2 có 45 mẫu mỗi cấp, Trung cấp 3–4 có 69 và 67, Cao cấp 5–6 có 55 và 56. Phần chữ đậm trong câu ví dụ là mẫu ngữ pháp; bấm loa để nghe cả câu.</p>
+  <div class="bar tim">
+    <input class="search" id="gQ" type="search" placeholder="Tìm: 니까, phải, định ngữ…" aria-label="Tìm mẫu ngữ pháp">
+  </div>
   <div class="bar">
     <div class="seg" id="gLv" role="group" aria-label="Cấp">
       <button type="button" data-v="1" aria-pressed="true">Sơ cấp 1</button>
@@ -247,15 +260,17 @@ input[type=checkbox]{width:20px;height:20px}
       <button type="button" data-v="6" aria-pressed="false">Cao cấp 6</button>
       <button type="button" data-v="0" aria-pressed="false">Tất cả</button>
     </div>
-    <input class="search" id="gQ" type="search" placeholder="Tìm: 니까, phải, định ngữ…" aria-label="Tìm mẫu ngữ pháp">
   </div>
   <div class="chips" id="gCats"></div>
+  <details class="gt"><summary>Giới thiệu</summary><p class="lead">337 mẫu ngữ pháp từ sơ cấp đến cao cấp, theo số lượng của chuẩn quốc tế: Sơ cấp 1–2 có 45 mẫu mỗi cấp, Trung cấp 3–4 có 69 và 67, Cao cấp 5–6 có 55 và 56. Phần chữ đậm trong câu ví dụ là mẫu ngữ pháp; bấm loa để nghe cả câu.</p></details>
   <div id="gList"></div>
 </section>
 
 <section class="view" id="v-vocab" hidden>
   <h1>Từ vựng</h1>
-  <p class="lead" id="vLead">11.026 từ đã phân cấp của Từ điển tiếng Hàn cơ bản (한국어기초사전, Viện Quốc ngữ Hàn Quốc), chia ba bậc sơ cấp, trung cấp, cao cấp. Từ gốc Hán có âm Hán Việt; từ đọc khác chữ viết có ghi cách đọc chuẩn. Bấm vào thẻ để nghe và xem câu ví dụ.</p>
+  <div class="bar tim">
+    <input class="search" id="vQ" type="search" placeholder="Tìm trong cả 11.026 từ: 학교, trường, học hiệu…" aria-label="Tìm từ">
+  </div>
   <div class="bar">
     <div class="seg" id="vLv" role="group" aria-label="Bậc">
       <button type="button" data-v="1" aria-pressed="true">Sơ cấp</button>
@@ -266,10 +281,10 @@ input[type=checkbox]{width:20px;height:20px}
     <select id="vTop" class="search" style="flex:0 1 200px;min-width:150px" aria-label="Chủ đề"></select>
   </div>
   <div class="bar">
-    <input class="search" id="vQ" type="search" placeholder="Tìm trong cả 11.026 từ: 학교, trường, học hiệu…" aria-label="Tìm từ">
     <label class="toggle"><input type="checkbox" id="vHv"> Chỉ từ gốc Hán</label>
     <label class="toggle"><input type="checkbox" id="vHide"> Che nghĩa</label>
   </div>
+  <details class="gt"><summary>Giới thiệu</summary><p class="lead" id="vLead">11.026 từ đã phân cấp của Từ điển tiếng Hàn cơ bản (한국어기초사전, Viện Quốc ngữ Hàn Quốc), chia ba bậc sơ cấp, trung cấp, cao cấp. Từ gốc Hán có âm Hán Việt; từ đọc khác chữ viết có ghi cách đọc chuẩn. Bấm vào thẻ để nghe và xem câu ví dụ.</p></details>
   <p class="voice" id="vCount" style="margin:0 0 10px"></p>
   <div class="vgrid" id="vGrid"></div>
   <div class="qnav" style="justify-content:center"><button type="button" class="btn ghost" id="vMore">Xem thêm</button></div>

@@ -123,6 +123,13 @@
 .tr-where{border:0;padding:0}
 .tr-list li{border-bottom:1.5px dotted var(--ke-dam)}
 .foot{text-align:left}
+/* bố cục: nút bắt đầu luôn trong tầm tay */
+.bat-dau{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:16px;padding:10px 0;background:var(--nen)}
+.bat-dau .btn.wide{margin:0}
+@media (min-width:860px){.bat-dau{bottom:0}.chon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}}
+.chon .lbl{margin:20px 0 8px}
+.chon .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.chon .seg button{padding-inline:8px}
 </style>
 
 <header class="nv-dau"><div class="nv-trong">
@@ -143,34 +150,37 @@
       <div class="lbl">Chọn bộ chữ</div>
       <div id="deckArea"></div>
 
-      <div class="lbl">Cách luyện</div>
+      <div class="chon">
+      <div><div class="lbl">Cách luyện</div>
       <div class="seg" id="modeSeg" role="group" aria-label="Cách luyện">
         <button type="button" data-mode="trace" aria-pressed="true">Đồ theo mẫu<small>Chữ mờ hiện sẵn để đồ lên</small></button>
         <button type="button" data-mode="recall" aria-pressed="false">Tự nhớ<small>Ô trống, chỉ cho phiên âm</small></button>
       </div>
-
-      <div class="lbl">Độ khó chấm</div>
+      </div>
+      <div><div class="lbl">Độ khó chấm</div>
       <div class="seg" id="tolSeg" role="group" aria-label="Độ khó chấm">
         <button type="button" data-tol="24" aria-pressed="false">Dễ</button>
         <button type="button" data-tol="17" aria-pressed="true">Vừa</button>
         <button type="button" data-tol="12" aria-pressed="false">Khó</button>
       </div>
-
-      <div class="lbl">Số chữ mỗi buổi</div>
+      </div>
+      <div><div class="lbl">Số chữ mỗi buổi</div>
       <div class="seg" id="lenSeg" role="group" aria-label="Số chữ">
         <button type="button" data-len="10" aria-pressed="true">10 chữ</button>
         <button type="button" data-len="20" aria-pressed="false">20 chữ</button>
         <button type="button" data-len="0" aria-pressed="false">Cả bộ</button>
       </div>
-
-      <div class="lbl">Thứ tự</div>
+      </div>
+      <div><div class="lbl">Thứ tự</div>
       <div class="seg" id="ordSeg" role="group" aria-label="Thứ tự">
         <button type="button" data-ord="seq" aria-pressed="true">Theo thứ tự bảng</button>
         <button type="button" data-ord="rand" aria-pressed="false">Xáo trộn</button>
         <button type="button" data-ord="weak" aria-pressed="false">Ưu tiên chữ hay sai</button>
       </div>
+      </div>
+      </div>
 
-      <button class="btn wide" type="button" id="startBtn">Bắt đầu luyện</button>
+      <div class="bat-dau"><button class="btn wide" type="button" id="startBtn">Bắt đầu luyện</button></div>
     </div>
 
     <div class="panel" id="statsPanel" hidden style="margin-top:16px">

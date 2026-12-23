@@ -49,6 +49,12 @@ Be Vietnam Pro cho giao diện; Noto Sans JP và Noto Sans KR cho chữ đang h�
 ## Layout
 Rộng tối đa 1120px, lề 16px, khoảng cách theo bội số 8px. Dưới 860px thanh chuyển trang nằm ở đáy; từ 860px nằm trên thanh màu. Trang chừa 64px ở đáy cho thanh này.
 
+Mỗi trang một việc:
+- Trang luyện chia theo đường dẫn: `#hom-nay` (bài hôm nay, tra cứu, chuyên cần), `#ke-hoach`, `#lo-trinh`, `#viet-cau`, `#tuy-chinh` (cấp độ, dạng bài, giọng đọc, sao lưu). Ba trang sau có nút lùi về Hôm nay.
+- Bảng tuần: từ 641px hiện các ngày thành cột; hẹp hơn chỉ hiện ngày đang chọn, thả khối lên tên ngày để chuyển.
+- Trang tra cứu: thanh mục, ô tìm, bộ lọc, rồi tới nội dung. Lời giới thiệu nằm trong mục gập.
+- Nút bắt đầu ở trang viết tay dính đáy màn hình.
+
 ## Elevation & Depth
 Phẳng. Phân lớp bằng màu bìa và đường kẻ, không đổ bóng, không làm mờ nền.
 

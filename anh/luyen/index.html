@@ -346,6 +346,32 @@ footer .wrap{max-width:1152px}
 .phu{grid-template-columns:auto 1fr}
 .phu .btn{white-space:nowrap;font-size:14.5px;padding:8px 10px}
 #plOn{width:22px;height:22px;flex:none}
+
+/* bố cục: mỗi trang một việc */
+.band+.band{padding-top:8px}
+.tra .them{margin-top:12px}
+.tra .muc{margin-top:-8px}
+.tra .muc li:last-child a{border-bottom:0}
+.doi-nen[aria-current]{background:rgb(255 255 255/.2)}
+.ngan,.pten{display:none}
+.thang::before{content:"· "}
+@media(min-width:860px){.nv-nhan>div{height:100%;display:flex;flex-direction:column}.nv-nhan .chinh{margin-top:auto}.nv-dong{margin-bottom:18px}}
+@media(max-width:640px){
+  .cs-head .thang{display:block;font-size:15px;font-weight:400;color:var(--mute)}.cs-head .thang::before{content:none}
+  .dai,.pdh .tdl,.pdh .small{display:none}.ngan{display:inline}
+  .pweek{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 4px}
+  .pday{display:contents}
+  .pdh{grid-row:1;align-items:center;justify-content:center;padding:0;min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+  .pday.today .pdh{border-color:var(--c);color:var(--c)}
+  .pday.sel .pdh{background:var(--bia);border-color:var(--bia);color:#fff}
+  .pday.over .pdh{outline:2px dashed var(--c);outline-offset:2px}
+  .pday .plist{display:none}
+  .pday.sel .pten{display:block;grid-column:1/-1;grid-row:2;margin:0;font-size:15px;color:var(--mute)}
+  .pday.sel .pten b{color:var(--ink);font-size:17px;margin-right:6px}
+  .pday.sel .plist{display:flex;grid-column:1/-1;grid-row:3;padding:0;gap:8px}
+  .blk .bn,.blk .stp b{font-size:15px}
+  .blk .stp button,.blk .x{width:44px;height:44px}
+}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../nhan-vo.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0f7a5a"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Anh"><script src="../offline.js"></script></head>
 <body>
@@ -353,6 +379,7 @@ footer .wrap{max-width:1152px}
   <a class="nv-nut nv-ve" href="../index.html" aria-label="Về trang tiếng Anh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
   <p class="nv-ten">Học tiếng Anh</p>
   <nav class="nv-day" aria-label="Các phần của app tiếng Anh"><a href="#hom-nay" data-muc="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 12l2 2 4-5"/></svg>Hôm nay</a><a href="#ke-hoach" data-muc="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg>Kế hoạch</a><a href="../ngu-phap/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-4.600-2-8-2v14c3.400 0 6 .4 8 2 2-1.600 4.600-2 8-2V4c-3.400 0-6 .4-8 2zM12 6v14"/></svg>Tra cứu</a></nav>
+  <a class="nv-nut doi-nen" href="#tuy-chinh" data-muc="set" aria-label="Tùy chỉnh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>
 </div></header>
 
 <span class="sync" id="sync" hidden>Lưu trên máy này</span>
@@ -792,11 +819,11 @@ const cur = {L:null, month:null, tab:"main"};
 function route(){
   const h = location.hash.replace("#", "");
   const L = SINGLE ? LK[0] : LANGS[h] ? h : null;
-  if(SINGLE) cur.tab = h === "ke-hoach" ? "plan" : "main";
+  if(SINGLE) cur.tab = {"ke-hoach":"plan", "lo-trinh":"road", "viet-cau":"write", "tuy-chinh":"set"}[h] || "main";
   cur.L = L;
   $("home").hidden = !!L; $("lang").hidden = !L;
   document.documentElement.style.setProperty("--acc", L ? LANGS[L].c : "var(--jp)");
-  if(L){ renderLang(); if(h === "lo-trinh") setTimeout(() => { const el = $("rdSec"); if(el) el.scrollIntoView(); }, 60); ensure(L).then(() => { if(cur.L === L) renderLang(); }).catch(() => { if(cur.L === L) toast("Không tải được dữ liệu, thử tải lại trang."); }); }
+  if(L){ renderLang(); ensure(L).then(() => { if(cur.L === L) renderLang(); }).catch(() => { if(cur.L === L) toast("Không tải được dữ liệu, thử tải lại trang."); }); }
   else renderHome();
 }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
@@ -819,7 +846,7 @@ function stampCard(Ls){
   }
   const monthName = "Tháng " + (m.m + 1) + "/" + m.y;
   return `<div class="card-stamp">
-      <div class="cs-head"><h2>Thẻ chuyên cần · ${esc(monthName)}</h2><button type="button" id="mPrev" aria-label="Tháng trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="mNext" aria-label="Tháng sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="cs-head"><h2>Thẻ chuyên cần <span class="thang">${esc(monthName)}</span></h2><button type="button" id="mPrev" aria-label="Tháng trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="mNext" aria-label="Tháng sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <div class="cal">${cal}</div>
       <div class="legend">${Ls.length > 1 ? Ls.map(L => '<span style="--c:' + LANGS[L].c + '"><i></i>' + esc(LANGS[L].name) + '</span>').join("") : ""}<span>Viền chấm: đã học nhưng chưa đủ</span><span>${stamped} ngày có dấu</span></div>
     </div>`;
@@ -868,6 +895,7 @@ function langCard(L){
 /* ô tra cứu và dải cấp: độ rộng mỗi cấp theo số từ thật */
 const TRA = {jp:["kho", "Tra từ, kanji, ngữ pháp", x => "N" + x[3]], kr:["ngu-phap", "Tra từ tiếng Hàn hoặc tiếng Việt", x => String(x[1])], en:["ngu-phap", "Tra từ tiếng Anh hoặc tiếng Việt", x => x[0]]};
 const BAC = {1:"Sơ cấp", 2:"Trung cấp", 3:"Cao cấp"};
+const mucHtml = (href, ten, mo) => `<li><a href="${href}"><span>${esc(ten)}<small>${esc(mo)}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>`;
 function traHtml(L){
   const I = LANGS[L], [trang, goi, lvOf] = TRA[L], url = "../" + trang + "/index.html", n = {};
   if(D[L]) for(const x of D[L].v){ const l = lvOf(x); n[l] = (n[l] || 0) + 1; }
@@ -876,11 +904,15 @@ function traHtml(L){
   return `<h2>Tra cứu</h2>
     <form class="nv-tim" action="${url}" role="search"><input type="search" name="q" placeholder="${goi}" aria-label="${goi}" autocomplete="off"><button class="nv-nut" type="submit" aria-label="Tìm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></form>
     ${caps.length ? `<nav class="nv-cap" aria-label="Từ vựng theo cấp">${caps.map(l => `<a href="${url}?lv=${l.replace("N", "")}"${dang(l) ? ' class="dang"' : ""} style="flex-grow:${n[l]}">${L === "kr" ? BAC[l] : l}<small>${n[l].toLocaleString("vi")} từ</small></a>`).join("")}</nav>` : ""}
-    <ul class="muc">${I.tools.filter(t => !window.__OFFMAP || __OFFMAP[t[0]]).map(t => '<li><a href="' + (window.__OFFMAP && __OFFMAP[t[0]] ? "../" + __OFFMAP[t[0]] : ART + t[0]) + '" rel="noopener"><span>' + esc(t[1]) + '<small>' + esc(t[2]) + '</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>').join("")}</ul>`;
+    <h2 class="them">Học thêm</h2>
+    <ul class="muc">${mucHtml("#viet-cau", "Viết câu", "Đổi câu tiếng Việt sang " + low(I.name) + ", kiểm tra câu bạn viết")}${mucHtml("#lo-trinh", "Lộ trình", "Mỗi cấp cần học gì, tự kiểm tra thế nào")}${mucHtml("#tuy-chinh", "Tùy chỉnh", S[L].set.lv.map(I.lvName).join(", ") + " · " + S[L].set.goal + " câu mỗi ngày")}</ul>`;
 }
 function renderLang(){
   const L = cur.L; if(!L) return;
-  document.querySelectorAll("[data-muc]").forEach(a => { if(a.dataset.muc === cur.tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); a.classList.toggle("bat", a.dataset.muc === "plan" && planOn(L)); });
+  document.querySelectorAll("[data-muc]").forEach(a => { if(a.dataset.muc === ({road:"plan", write:"main"}[cur.tab] || cur.tab)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); a.classList.toggle("bat", a.dataset.muc === "plan" && planOn(L)); });
+  const con = {road:"Lộ trình", write:"Viết câu", set:"Tùy chỉnh"}[cur.tab], ve = document.querySelector(".nv-ve");
+  document.querySelector(".nv-ten").textContent = con || "Học " + low(LANGS[L].name);
+  ve.setAttribute("href", con ? "#hom-nay" : "../index.html"); ve.setAttribute("aria-label", con ? "Về Hôm nay" : "Về trang " + low(LANGS[L].name));
   const I = LANGS[L], s = S[L], g = s.set.goal, r = s.days[today()] || [0, 0], loaded = !!D[L];
   const pt = loaded && planOn(L) ? planToday(L) : null;
   const gv = pt ? r[0] + pt.left : g, left = pt ? pt.left : Math.max(0, g - r[0]);
@@ -910,7 +942,7 @@ function renderLang(){
   const byType = loaded ? typesOf(L).map(t => { let n = 0, l = 0; for(const k in s.srs){ if(k.startsWith(t.id + ":")){ n++; if(s.srs[k][0] >= 3) l++; } } return [t.name, n, l]; }).filter(x => x[1]) : [];
   const mx = Math.max(1, ...byType.map(x => x[1]));
   $("lang").innerHTML = `
-  ${cur.tab === "plan" ? "" : `<section class="nv-bia"><div class="wrap bia-in">
+  ${cur.tab !== "main" ? "" : `<section class="nv-bia"><div class="wrap bia-in">
     <div class="nv-nhan"><div>
       <h1>Hôm nay</h1>
       <span class="nv-dau-son${left ? "" : " du"}" lang="${I.code}" role="img" aria-label="${left ? "Chưa có con dấu hôm nay" : "Đã được đóng dấu hôm nay"}">${esc(I.stamp)}</span>
@@ -928,49 +960,61 @@ function renderLang(){
     </div></div>
     <div class="tra">${traHtml(L)}</div>
   </div></section>`}
-  ${cur.tab === "plan" ? `<div class="wrap" style="--c:${I.c}"><section class="band" style="padding-top:18px" id="plSec">${planHtml(L)}</section><section class="band" style="padding-top:8px" id="rmSec">${remindHtml(L)}</section></div>` : `
-  <div class="wrap" style="--c:${I.c}">
-    <section class="band" style="padding-bottom:8px" id="ckSec">${checkHtml(L)}</section>
-    <section class="band" style="padding-top:8px;padding-bottom:8px" id="rdSec">${roadHtml(L)}</section>
-    <section class="band" style="padding-top:8px;padding-bottom:8px">
+  <div class="wrap" style="--c:${I.c}">${{
+    main:() => `
+    <section class="band grid2">
+      <div>${SINGLE ? stampCard(LK) : '<h2>18 tuần gần nhất</h2><div class="heat" aria-label="Lịch học 18 tuần">' + cells.join("") + '</div>'}</div>
+      <div>
+        <h2>Kết quả</h2>
+        <div class="kpis"><div class="kpi"><b>${tot.toLocaleString("vi")}</b><span>câu đã làm</span></div><div class="kpi"><b>${wk ? Math.round(wkOk / wk * 100) + "%" : "—"}</b><span>đúng trong 7 ngày</span></div><div class="kpi"><b>${learnedAll.toLocaleString("vi")}</b><span>mục đã thuộc</span></div></div>
+        ${byType.length ? '<div class="bars">' + byType.map(x => '<div class="bar"><span>' + esc(x[0]) + '</span><span class="t"><i style="width:' + (x[1] / mx * 100) + '%"></i></span><b>' + x[2] + "/" + x[1] + '</b></div>').join("") + '</div><p class="small">Thanh: số mục đã gặp; số bên phải: đã thuộc / đã gặp.</p>' : ""}
+      </div>
+    </section>`,
+    write:() => `
+    <section class="band" id="ckSec">${checkHtml(L)}</section>`,
+    road:() => `
+    <section class="band" id="rdSec">${roadHtml(L)}</section>`,
+    plan:() => `
+    <section class="band" id="plSec">${planHtml(L)}</section>
+    <section class="band" id="rmSec">${remindHtml(L)}</section>
+    <section class="band"><ul class="muc">${mucHtml("#lo-trinh", "Lộ trình", "Mỗi cấp cần học gì, mất bao lâu, tự kiểm tra thế nào")}</ul></section>`,
+    set:() => `
+    <section class="band">
       <div class="setrow">
         <div><h2>Cấp độ</h2><div class="chips" style="margin-top:10px" id="lvChips">${I.levels.map(x => '<button type="button" class="chip" data-lv="' + x + '" aria-pressed="' + s.set.lv.includes(x) + '">' + esc(I.lvName(x)) + '</button>').join("")}</div></div>
         <label>Mục tiêu mỗi ngày<select id="goalSel">${[10,15,20,30,40,50].map(n => '<option value="' + n + '"' + (n === g ? " selected" : "") + '>' + n + ' câu</option>').join("")}</select></label>
       </div>
       ${L === "jp" ? '<p class="small" style="margin-top:10px">Từ vựng có N5–N3; kanji và ngữ pháp có đủ N5–N1.</p>' : L === "kr" ? '<p class="small" style="margin-top:10px">Từ vựng chia 3 bậc: cấp 1–2 sơ cấp, 3–4 trung cấp, 5–6 cao cấp. Ngữ pháp theo đúng 6 cấp.</p>' : '<p class="small" style="margin-top:10px">Chọn cấp CEFR A1–C2 và/hoặc bộ IELTS, TOEIC, IT. Các dạng bất quy tắc, cặp âm và lỗi hay gặp luôn có.</p>'}
     </section>
-    <section class="band" style="padding-top:8px;padding-bottom:8px" id="vSec">${voiceHtml(L)}</section>
-    <section class="band" style="padding-top:16px">
+    <section class="band">
       <h2>Các dạng bài</h2>
       <p class="lead">Dạng nào được đánh dấu sẽ được trộn vào bài hôm nay. Mỗi câu làm đúng sẽ quay lại sau 1, 3, 7, 14, 30 rồi 60 ngày; làm sai thì quay lại ngay.</p>
       <div class="types">${loaded ? types : '<div class="empty">Đang tải dữ liệu…</div>'}</div>
     </section>
-    <section class="band grid2" style="padding-top:8px">
-      <div>
-        ${SINGLE ? stampCard(LK) : '<h2>18 tuần gần nhất</h2><div class="heat" aria-label="Lịch học 18 tuần">' + cells.join("") + '</div>'}
-        <div class="kpis"><div class="kpi"><b>${tot.toLocaleString("vi")}</b><span>câu đã làm</span></div><div class="kpi"><b>${wk ? Math.round(wkOk / wk * 100) + "%" : "—"}</b><span>đúng trong 7 ngày</span></div><div class="kpi"><b>${learnedAll.toLocaleString("vi")}</b><span>mục đã thuộc</span></div></div>
-        ${byType.length ? '<div class="bars">' + byType.map(x => '<div class="bar"><span>' + esc(x[0]) + '</span><span class="t"><i style="width:' + (x[1] / mx * 100) + '%"></i></span><b>' + x[2] + "/" + x[1] + '</b></div>').join("") + '</div><p class="small">Thanh: số mục đã gặp; số bên phải: đã thuộc / đã gặp.</p>' : ""}
-      </div>
-      <div>
+    <section class="band" id="vSec">${voiceHtml(L)}</section>
+    <section class="band">
+      <h2>Tiến độ</h2>
         <details class="data"><summary>Sao lưu, khôi phục, xóa tiến độ</summary>
           <p class="small">${DB ? "Tiến độ đang được lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn còn." : "Tiến độ đang lưu trong trình duyệt này. Thỉnh thoảng nên sao lưu."}</p>
           <div class="chips"><button class="btn" type="button" id="bkCopy">Sao chép bản sao lưu</button><button class="btn" type="button" id="bkLoad">Khôi phục từ ô dưới</button><button class="btn" type="button" id="bkDel">Xóa tiến độ</button></div>
           <textarea id="bkText" aria-label="Bản sao lưu" placeholder="Dán bản sao lưu vào đây rồi bấm Khôi phục"></textarea>
         </details>
-      </div>
-    </section>
-  </div>`}`;
+    </section>`
+  }[cur.tab]()}
+  </div>`;
   if(loaded && $("goDaily")){
     $("goDaily").onclick = () => start(L, "daily");
     $("goWrong").onclick = () => start(L, "wrong");
     $("goQuick").onclick = () => start(L, "quick");
+  }
+  if(loaded){
     document.querySelectorAll("[data-one]").forEach(b => b.onclick = () => start(L, "type", b.dataset.one));
     document.querySelectorAll("[data-tog]").forEach(c => c.onchange = () => { const id = c.dataset.tog, off = new Set(s.set.off); c.checked ? off.delete(id) : off.add(id); s.set.off = [...off]; save(L, true); renderLang(); });
   }
   bindPlan(L); bindRemind(L); stateSync(L);
-  if(cur.tab === "plan") return;
-  if(SINGLE) wireMonth(renderLang);
   bindCheck(L); bindVoice(L); bindRoad(L);
+  if(SINGLE && cur.tab === "main") wireMonth(renderLang);
+  if(cur.tab !== "set") return;
   $("lvChips").onclick = e => { const b = e.target.closest("[data-lv]"); if(!b) return; const v = b.dataset.lv, set = new Set(s.set.lv); set.has(v) ? set.delete(v) : set.add(v); if(!set.size) return toast("Cần chọn ít nhất một cấp."); s.set.lv = I.levels.filter(x => set.has(x)); save(L, true); renderLang(); };
   $("goalSel").onchange = e => { s.set.goal = +e.target.value; save(L, true); renderLang(); };
   $("bkCopy").onclick = () => { const t = JSON.stringify({app:"hocmoingay", L, data:S[L]}); $("bkText").value = t; try{ navigator.clipboard.writeText(t).then(() => toast("Đã sao chép."), () => { $("bkText").select(); toast("Chọn sẵn rồi, bấm Ctrl+C để sao chép."); }); }catch(e){ $("bkText").select(); } };
@@ -1168,7 +1212,8 @@ function planHtml(L){
   const st = loaded ? planStats(L) : null;
   const weekTot = c => p.week.reduce((a, day) => a + day.filter(b => b.c === c).reduce((x, b) => x + b.n, 0), 0);
   const days = p.week.map((day, d) => `<div class="pday${d === td ? " today" : ""}${d === sel ? " sel" : ""}" data-day="${d}">
-      <button type="button" class="pdh" data-pick="${d}" aria-pressed="${d === sel}"><b>${WD[d]}</b>${d === td ? '<span class="tdl">Hôm nay</span>' : ""}<span class="small">${day.length ? "≈ " + dayMinutes(L, d) + " phút" : "Nghỉ"}</span></button>
+      <button type="button" class="pdh" data-pick="${d}" aria-pressed="${d === sel}"><b><span class="dai">${WD[d]}</span><span class="ngan">${WDS[d]}</span></b>${d === td ? '<span class="tdl">Hôm nay</span>' : ""}<span class="small">${day.length ? "≈ " + dayMinutes(L, d) + " phút" : "Nghỉ"}</span></button>
+      <p class="pten"><b>${WD[d]}${d === td ? ", hôm nay" : ""}</b> ${day.length ? "≈ " + dayMinutes(L, d) + " phút" : "Ngày nghỉ"}</p>
       <div class="plist" role="list" aria-label="${WD[d]}">${day.map((b, i) => blockHtml(L, b, d, i)).join("")}<div class="pdrop" aria-hidden="true">Kéo khối vào đây</div></div>
     </div>`).join("");
   const stRows = st ? Object.entries(st).map(([c, x]) => `<tr><th scope="row">${esc(c === "w" ? "Từ vựng" : c === "g" ? "Ngữ pháp" : "Kanji")}</th>
@@ -1176,14 +1221,16 @@ function planHtml(L){
       <td>${x.weekly.toLocaleString("vi")} ${esc(PCAT[c].unit)}/tuần</td>
       <td>${!x.left ? "Đã học hết" : x.days === null ? "Chưa có khối " + esc(PCAT[c].name.toLowerCase()) + " trong tuần" : `${x.days.toLocaleString("vi")} ngày học<span class="small">xong khoảng ${fmtDate(x.end)}</span>`}</td>
       ${p.by ? `<td>${x.needWeek === null ? "Ngày đích đã qua" : !x.left ? "—" : `${x.needWeek.toLocaleString("vi")} ${esc(PCAT[c].unit)}/tuần`}</td>` : ""}</tr>`).join("") : "";
-  return `<div class="rdhead"><h2>Kế hoạch của tôi</h2>
-      <label class="tg plsw"><input type="checkbox" id="plOn" ${p.on ? "checked" : ""}> Dùng kế hoạch này cho bài hôm nay</label></div>
-    <p class="lead" style="margin-top:6px">Kéo các khối vào từng ngày trong tuần, kéo để đổi thứ tự hoặc chuyển sang ngày khác, bấm − + để chỉnh số lượng. Bài hôm nay đi đúng theo cột của hôm nay, từ trên xuống. Ngày không có khối là ngày nghỉ.</p>
-    <div class="ppal" aria-label="Các khối">
+  const hep = matchMedia("(max-width:640px)").matches, tuan = `<div class="pweek" id="pWeek">${days}</div>`,
+    huong = `<p class="lead" style="margin-top:6px">Kéo các khối vào từng ngày trong tuần, kéo để đổi thứ tự hoặc chuyển sang ngày khác, bấm − + để chỉnh số lượng. Bài hôm nay đi đúng theo cột của hôm nay, từ trên xuống. Ngày không có khối là ngày nghỉ.</p>`,
+    nhac = `<p class="small" style="margin:6px 0 0">Bấm một khối để thêm vào <b>${WD[sel]}</b> (bấm tên ngày để chọn ngày khác), hoặc kéo thả thẳng vào ngày muốn học.</p>`,
+    them = `<div class="ppal" aria-label="Các khối">
       ${BCATS(L).map(c => `<button type="button" class="pchip" data-c="${c}" data-pal="${c}"><span class="grip" aria-hidden="true">⋮⋮</span>${esc(PCAT[c].name)}<small>${esc(PCAT[c].desc)}</small></button>`).join("")}
     </div>
-    <p class="small" style="margin:6px 0 0">Bấm một khối để thêm vào <b>${WD[sel]}</b> (bấm tên ngày để chọn ngày khác), hoặc kéo thả thẳng vào ngày muốn học.</p>
-    <div class="pweek" id="pWeek">${days}</div>
+`;
+  return `<div class="rdhead"><h2>Kế hoạch của tôi</h2>
+      <label class="tg plsw"><input type="checkbox" id="plOn" ${p.on ? "checked" : ""}> Dùng kế hoạch này cho bài hôm nay</label></div>
+    ${hep ? tuan + nhac + them + huong : huong + them + nhac + tuan}
     <div class="chips" style="margin-top:12px">
       <button class="btn" type="button" data-tpl="even">Mẫu: học đều 6 ngày</button>
       <button class="btn" type="button" data-tpl="wk5">Mẫu: 5 ngày học, cuối tuần ôn</button>
@@ -1243,7 +1290,7 @@ function bindPlan(L){
     const blk = e.target.closest && e.target.closest("[data-blk]"); if(!blk || e.target !== blk) return;
     const [d, i] = blk.dataset.blk.split(".").map(Number); let to = null;
     if(e.key === "Delete" || e.key === "Backspace"){ e.preventDefault(); planChange(L, p => { p.week[d].splice(i, 1); }); focusBlk(d, Math.max(0, i - 1)); return; }
-    if(e.key === "ArrowLeft" || e.key === "ArrowRight"){ const nd = (d + (e.key === "ArrowRight" ? 1 : 6)) % 7; to = [nd, plan(L).week[nd].length]; }
+    if(e.key === "ArrowLeft" || e.key === "ArrowRight"){ const nd = (d + (e.key === "ArrowRight" ? 1 : 6)) % 7; to = [nd, plan(L).week[nd].length]; PL.sel = nd; }
     if(e.key === "ArrowUp" && i > 0) to = [d, i - 1];
     if(e.key === "ArrowDown" && i < plan(L).week[d].length - 1) to = [d, i + 1];
     if(!to) return; e.preventDefault();
@@ -1295,7 +1342,7 @@ function bindPlan(L){
         if(g.pal){ p.week[d].splice(idx, 0, {c:g.pal, n:PCAT[g.pal].def}); return; }
         const [fd, fi] = g.from, [b] = p.week[fd].splice(fi, 1);
         p.week[d].splice(fd === d && fi < idx ? idx : idx, 0, b);
-      });
+      }, g.pal || g.from[0] !== d ? "Đã đặt vào " + WD[d] + "." : "");
     };
     window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
   }

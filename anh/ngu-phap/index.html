@@ -114,6 +114,19 @@ footer p{font-size:13px;color:var(--mute);padding:18px 0;margin:0}
 .try button{min-height:44px}
 footer .wrap{max-width:1152px}
 .tools select{flex:1 1 140px;min-width:0}
+
+/* bố cục: thanh mục ngay dưới bìa, ô tìm lên cao */
+.tabs{margin-top:0}
+.hd{padding-top:16px;padding-bottom:0}
+.hd h1{margin-bottom:10px}
+.gt summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:600;color:var(--mau)}
+.gt summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.gt[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.hd .gt .lead{margin:0}
+#ladder[hidden]{display:none}
+#tim input{width:100%;min-height:52px;margin-bottom:12px;padding:8px 14px;border:1.5px solid var(--ke-dam);border-radius:8px;background:var(--bg);font-size:16px}
+.tools{margin-top:4px;gap:8px}
+@media (max-width:600px){.tg{font-size:14px;gap:6px;flex:1 1 auto}}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../nhan-vo.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0f7a5a"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Anh"><script src="../offline.js"></script></head>
 <body>
@@ -122,13 +135,13 @@ footer .wrap{max-width:1152px}
   <p class="nv-ten">Tra cứu tiếng Anh</p>
   <nav class="nv-day" aria-label="Các phần của app tiếng Anh"><a href="../luyen/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 12l2 2 4-5"/></svg>Hôm nay</a><a href="../luyen/index.html#ke-hoach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg>Kế hoạch</a><a href="../ngu-phap/index.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-4.600-2-8-2v14c3.400 0 6 .4 8 2 2-1.600 4.600-2 8-2V4c-3.400 0-6 .4-8 2zM12 6v14"/></svg>Tra cứu</a></nav>
 </div></header>
+<nav class="tabs" aria-label="Mục"><div class="wrap" role="tablist" id="tabs"></div></nav>
 <div class="hd wrap">
   <h1>Ngữ pháp và từ vựng tiếng Anh</h1>
-  <p class="lead">Từ vựng có phiên âm Anh–Anh và Anh–Mỹ, nghĩa tiếng Việt, câu ví dụ; ngữ pháp có giải thích và câu thử. Bấm loa để nghe. <a href="../luyen/index.html#lo-trinh">Xem lộ trình CEFR, IELTS, TOEIC</a></p>
+  <div id="tim"></div>
   <div class="nv-cap" id="ladder" role="group" aria-label="Chọn cấp độ"></div>
-  <p class="ladhint" id="ladhint"></p>
+  <details class="gt"><summary>Giới thiệu</summary><p class="lead">Từ vựng có phiên âm Anh–Anh và Anh–Mỹ, nghĩa tiếng Việt, câu ví dụ; ngữ pháp có giải thích và câu thử. Bấm loa để nghe. <a href="../luyen/index.html#lo-trinh">Xem lộ trình CEFR, IELTS, TOEIC</a></p><p class="ladhint" id="ladhint"></p></details>
 </div>
-<nav class="tabs" aria-label="Mục"><div class="wrap" role="tablist" id="tabs"></div></nav>
 <main class="wrap" id="main"><div class="empty">Đang tải dữ liệu…</div></main>
 <footer><div class="wrap"><p>Danh sách từ và cấp độ: CEFR-J Wordlist 1.5 (Tono Laboratory, TUFS — dùng miễn phí, có trích dẫn) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0), qua Open Language Profiles. Phiên âm: ipa-dict (MIT). Câu ví dụ có dịch lấy từ từ điển Anh–Việt trong gói tratu-core (ISC), một số câu ví dụ do Claude soạn. Nghĩa tiếng Việt, ngữ pháp, bảng bất quy tắc, cụm động từ và câu thử do Claude soạn; nên đối chiếu với Cambridge hoặc Oxford khi thấy chỗ nào lạ. Trang này chia sẻ theo CC BY-SA 4.0.</p></div></footer>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -201,7 +214,7 @@ window.addEventListener("hashchange", fromHash);
 
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
 function toolsHtml(extra){
-  return `<div class="tools"><input type="search" id="q" placeholder="Tìm tiếng Anh hoặc tiếng Việt…" value="${esc(st.q)}" aria-label="Tìm kiếm">${extra || ""}</div>`;
+  return extra ? `<div class="tools">${extra}</div>` : "";
 }
 function bindQ(){ const q = $("q"); if(!q) return; q.oninput = () => { st.q = q.value; st.shown = 60; renderBody(); }; }
 
@@ -304,6 +317,7 @@ function renderPron(){
 function render(){
   if(!D) return;
   const showLevels = st.tab === "vocab" || st.tab === "grammar" || st.tab === "phrasal";
+  $("ladder").hidden = !showLevels;
   $("ladhint").textContent = showLevels ? "Bấm vào cấp để bật hoặc tắt khi lọc. Độ rộng mỗi ô theo số từ của cấp đó." : "Mục này không lọc theo cấp.";
   let extra = "";
   if(st.tab === "vocab" || st.tab === "grammar"){
@@ -315,6 +329,7 @@ function render(){
       <label class="tg"><input type="checkbox" id="onlyNew"${st.onlyNew ? " checked" : ""}> Chỉ từ chưa thuộc</label>`;
   }
   if(st.tab === "phrasal") extra += `<label class="tg"><input type="checkbox" id="hide"${st.hide ? " checked" : ""}> Ẩn nghĩa</label>`;
+  $("tim").innerHTML = st.tab === "pron" ? "" : `<input type="search" id="q" placeholder="Tìm tiếng Anh hoặc tiếng Việt…" value="${esc(st.q)}" aria-label="Tìm kiếm">`;
   $("main").innerHTML = (st.tab === "pron" ? "" : toolsHtml(extra)) + '<div id="body"></div>';
   bindQ();
   if($("set")) $("set").onchange = e => { st.set = e.target.value; st.shown = 60; render(); };
