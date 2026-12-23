@@ -5,45 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện viết Hangeul</title>
 <style>
-/* Layout: ô giấy 원고지 làm trung tâm; cột phải là bảng chọn buổi luyện. Một điểm nhấn: con dấu đỏ 참 잘했어요 khi viết đúng ngay lần đầu. */
 :root{
-  --paper:#F1F3F1;
-  --surface:#FFFFFF;
-  --surface-2:#E8ECE9;
-  --ink:#18212B;
-  --muted:#5A6670;
-  --line:#CDD5D0;
-  --grid:#8DB39A;
-  --grid-soft:#C9DDD0;
-  --ghost:#D3DAD6;
-  --accent:#2556A3;
-  --accent-ink:#1B3F7A;
-  --accent-soft:#DCE6F5;
-  --stamp:#D23A2E;
-  --good:#22764A; --good-soft:#DDF0E4;
-  --bad:#B23A2B; --bad-soft:#F7E1DD;
-  --pL:#2556A3; --pV:#C2410C; --pT:#22764A;
-  --f-body:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --f-ko:"Gowun Batang", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Serif KR", "Noto Sans KR", serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#12171C; --surface:#1A2027; --surface-2:#222A32; --ink:#E5E9EC; --muted:#9AA6AF;
-    --line:#313B44; --grid:#4F7A5E; --grid-soft:#2C3F33; --ghost:#34404A;
-    --accent:#8DB0EE; --accent-ink:#B5CBF4; --accent-soft:#22314A; --stamp:#F0675B;
-    --good:#6FCB93; --good-soft:#1C3326; --bad:#F08C7E; --bad-soft:#3A2220;
-    --pL:#8DB0EE; --pV:#F3A06B; --pT:#6FCB93;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#12171C; --surface:#1A2027; --surface-2:#222A32; --ink:#E5E9EC; --muted:#9AA6AF;
-  --line:#313B44; --grid:#4F7A5E; --grid-soft:#2C3F33; --ghost:#34404A;
-  --accent:#8DB0EE; --accent-ink:#B5CBF4; --accent-soft:#22314A; --stamp:#F0675B;
-  --good:#6FCB93; --good-soft:#1C3326; --bad:#F08C7E; --bad-soft:#3A2220;
-  --pL:#8DB0EE; --pV:#F3A06B; --pT:#6FCB93;
-  color-scheme: dark;
+  --paper:var(--nen); --surface:var(--giay); --surface-2:var(--giay2); --ink:var(--muc); --muted:var(--mo); --line:var(--ke);
+  --grid:var(--mau); --grid-soft:var(--ke-dam); --ghost:var(--ke-dam); --accent:var(--mau); --accent-ink:var(--mau); --accent-soft:var(--nhat-mau); --stamp:var(--mau);
+  --good:var(--dung); --good-soft:var(--dung-nhat); --bad:var(--sai); --bad-soft:var(--sai-nhat); --hv:var(--mo); --hv-soft:var(--giay2);
+  --pL:var(--mau); --pV:var(--sai); --pT:var(--dung);
+  --f-body:var(--f-giao-dien); --f-ko:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -53,38 +20,28 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1,h2,h3{text-wrap:balance;margin:0}
 
-.top{border-bottom:1px solid var(--line);background:var(--surface)}
-.top-in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:baseline;gap:10px}
-.brand .ko{font-size:26px;font-weight:700;letter-spacing:.02em}
-.brand span:last-child{color:var(--muted);font-size:14px}
-.tabs{display:flex;gap:4px;margin-left:auto;background:var(--surface-2);padding:4px;border-radius:10px}
-.tabs button{border:0;background:transparent;padding:7px 13px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted)}
-.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
 .app{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
 .view[hidden]{display:none}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 @media (max-width:880px){.layout{grid-template-columns:1fr}}
 
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
 .panel h2{font-size:17px;font-weight:600;margin-bottom:4px}
 .panel .sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
-.lbl{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 7px}
+.lbl{font-size:12.5px;font-weight:600;color:var(--muted);margin:14px 0 7px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 11px;font-size:13.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 11px;font-size:13.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
 .chip .ko{font-size:15px}
 .chip small{color:var(--muted);font-size:12px}
 .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
-.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;background:var(--surface-2);padding:4px;border-radius:10px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;background:var(--surface-2);padding:4px;border-radius:8px}
 .seg button{border:0;background:transparent;border-radius:7px;padding:7px 6px;cursor:pointer;font-size:13.5px;color:var(--muted);line-height:1.3}
 .seg button small{display:block;font-size:11.5px;opacity:.85}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .custom{display:flex;gap:6px;margin-top:8px}
 .custom input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit;font-family:var(--f-ko);font-size:16px}
-.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:9px 15px;font-weight:600;font-size:14px;cursor:pointer}
-:root[data-theme="dark"] .btn:not(.ghost){color:#0E1620}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#0E1620}}
+.btn{border:1px solid var(--bia);background:var(--bia);color:#fff;border-radius:8px;padding:9px 15px;font-weight:600;font-size:14px;cursor:pointer}
 .btn.wide{width:100%;margin-top:16px;padding:11px}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--accent)}
@@ -106,7 +63,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .glyph .syl.on{opacity:1;color:var(--accent)}
 .glyph .syl.ok{opacity:.8}
 .pinfo{display:grid;gap:2px}
-.pinfo .rr{font-size:20px;font-weight:600;letter-spacing:.01em}
+.pinfo .rr{font-size:20px;font-weight:600;}
 .pinfo .vi{color:var(--muted);font-size:14px}
 .parts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--muted)}
 .parts .pj{font-family:var(--f-ko);font-size:18px;padding:1px 8px;border-radius:6px;border:1px solid var(--line);color:var(--ink)}
@@ -128,7 +85,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .stamp{position:absolute;right:6%;bottom:6%;width:31%;aspect-ratio:1;pointer-events:none;opacity:0;transform:scale(1.6) rotate(-14deg)}
 .stamp.show{opacity:.92;transform:scale(1) rotate(-14deg);transition:transform .22s cubic-bezier(.2,1.4,.5,1),opacity .15s}
 .stamp svg{width:100%;height:100%}
-.fb{min-height:46px;padding:10px 12px;border-radius:9px;font-size:14px;background:var(--surface-2)}
+.fb{min-height:46px;padding:10px 12px;border-radius:8px;font-size:14px;background:var(--surface-2)}
 .fb.ok{background:var(--good-soft);color:var(--good)}
 .fb.no{background:var(--bad-soft);color:var(--bad)}
 .fb.info{background:var(--accent-soft);color:var(--accent-ink)}
@@ -136,7 +93,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .ctrls .btn{font-size:13.5px;padding:8px 13px}
 .summary{display:grid;gap:14px}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.big div{background:var(--surface-2);border-radius:10px;padding:12px}
+.big div{background:var(--surface-2);border-radius:8px;padding:12px}
 .big b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
 .big span{font-size:12.5px;color:var(--muted)}
 .wronglist{display:flex;flex-wrap:wrap;gap:6px}
@@ -152,7 +109,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .lk{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
 @media (max-width:880px){.lk{grid-template-columns:1fr}}
 .jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
-.jgrid button{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 0 4px;cursor:pointer;display:grid;line-height:1.15}
+.jgrid button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 0 4px;cursor:pointer;display:grid;line-height:1.15}
 .jgrid button .ko{font-size:24px}
 .jgrid button small{font-size:11px;color:var(--muted)}
 .jgrid button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
@@ -169,7 +126,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .rules ol{margin:0;padding-left:22px;display:grid;gap:8px}
 .rules li b{font-weight:600}
 .blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.blocks figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px}
+.blocks figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:6px}
 .blocks svg{width:100%;height:auto;aspect-ratio:1;border:1px solid var(--grid-soft);border-radius:3px}
 .blocks figcaption{font-size:12.5px;color:var(--muted);line-height:1.4}
 .blocks figcaption b{color:var(--ink);font-family:var(--f-ko);font-size:16px;margin-right:4px}
@@ -177,7 +134,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 /* nhật ký luyện viết */
 .tr-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 12px}
-.tr-sum div{background:var(--surface-2);border-radius:10px;padding:9px 10px}
+.tr-sum div{background:var(--surface-2);border-radius:8px;padding:9px 10px}
 .tr-sum b{display:block;font-size:21px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
 .tr-sum span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
 .tr-empty{font-size:13.5px;color:var(--muted);margin:4px 0 8px}
@@ -188,29 +145,63 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .tr-top b{font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .tr-top b.ok{color:var(--good)}
 .tr-lab{font-size:12.5px;color:var(--muted);margin-top:2px}
-.tr-w{font-size:17px;color:var(--bad);margin-top:3px;letter-spacing:.06em;word-break:break-all}
+.tr-w{font-size:17px;color:var(--bad);margin-top:3px;word-break:break-all}
 .tr-more{background:none;border:0;color:var(--accent);font:inherit;font-size:13px;font-weight:600;padding:8px 0 0;cursor:pointer}
 .tr-where{font-size:12.5px;color:var(--muted);margin:12px 0 0;padding-left:10px;border-left:3px solid var(--good)}
 .tr-where.local,.tr-where.none{border-left-color:var(--bad)}
 .tr-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tr-reset.armed{border-color:var(--bad);color:var(--bad)}
-.resume{border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.resume{border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:12px 14px;margin-bottom:16px}
 .resume p{margin:0 0 10px;font-size:14px}
 .resume .row{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:420px){ .tr-sum{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* tab mục nằm ngay dưới bìa */
+.tabs{position:sticky;top:56px;z-index:10;display:flex;gap:4px;overflow-x:auto;background:var(--nen);border-bottom:1px solid var(--line);padding:0 12px;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-bottom:3px solid transparent;background:none;min-height:48px;padding:0 10px;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-color:var(--accent)}
+@media (min-width:1000px){.tabs{padding-inline:max(16px,calc((100vw - 1120px)/2 + 6px))}}
+body{font-size:16px}
+.tabs button{flex:1 0 auto}
+@media (min-width:860px){.tabs button{flex:none}}
+body{font-size:16px}
+.app{padding-top:16px}
+.panel{border:0;padding:0;background:none;border-radius:0}
+.panel h2{font-size:22px;font-weight:700}
+.panel .sub{font-size:15px}
+@media (max-width:880px){aside.panel{border-top:1px solid var(--line);padding-top:24px}}
+.lbl{font-size:16px;color:var(--ink);margin:24px 0 8px}
+.seg{background:none;padding:0;gap:6px}
+.seg button,.chip{min-height:44px;font-size:15px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);align-items:center}
+.seg button:hover,.chip:hover{border-color:var(--accent)}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--bia);border-color:var(--bia);color:#fff;box-shadow:none}
+.seg button small,.chip small{font-size:12px;opacity:1}
+.chip[aria-pressed="true"] small{color:#fff}
+.custom input{min-height:48px;border:1.5px solid var(--ke-dam)}
+.btn,.ctrls .btn{min-height:44px;font-size:15px}
+.btn.wide{min-height:52px;font-size:17px}
+.pctrl .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.fb,.voice,.note{font-size:15px}
+.big div,.tr-sum div{background:none;border-bottom:1.5px dotted var(--ke-dam);border-radius:0;padding:8px 0}
+.tr-sum span,.tr-lab,.tr-where,.big span{font-size:13px}
+.tr-where{border:0;padding:0}
+.tr-list li{border-bottom:1.5px dotted var(--ke-dam)}
+.st.ghost{opacity:.45}
+.padwrap{overflow:hidden}
 </style>
-<link rel="stylesheet" href="../fonts/fonts.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1f4fbf"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Hàn"><script src="../offline.js"></script></head>
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../nhan-vo.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1f4fbf"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Hàn"><script src="../offline.js"></script></head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <div class="brand"><span class="ko">한글 쓰기</span><span>Luyện viết Hangeul</span></div>
-    <nav class="tabs" role="tablist" aria-label="Chế độ">
+<header class="nv-dau"><div class="nv-trong">
+  <a class="nv-nut nv-ve" href="../index.html" aria-label="Về trang tiếng Hàn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <h1 class="nv-ten">Luyện viết Hangeul</h1>
+  <nav class="nv-day" aria-label="Các phần của app tiếng Hàn"><a href="../luyen/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 12l2 2 4-5"/></svg>Hôm nay</a><a href="../luyen/index.html#ke-hoach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg>Kế hoạch</a><a href="../ngu-phap/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-4.600-2-8-2v14c3.400 0 6 .4 8 2 2-1.600 4.600-2 8-2V4c-3.400 0-6 .4-8 2zM12 6v14"/></svg>Tra cứu</a><a href="../viet-tay/index.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19.500 7.500l-3-3L5 16zM14 7l3 3"/></svg>Viết tay</a></nav>
+</div></header>
+<div class="tabs" role="tablist" aria-label="Chế độ">
       <button type="button" role="tab" id="tab-practice" aria-selected="true" data-view="practice">Luyện viết</button>
       <button type="button" role="tab" id="tab-lookup" aria-selected="false" data-view="lookup">Tra cứu nét</button>
       <button type="button" role="tab" id="tab-rules" aria-selected="false" data-view="rules">Quy tắc viết</button>
-    </nav>
-  </div>
-</header>
+    </div>
 
 <main class="app">
   <!-- ============ LUYỆN VIẾT ============ -->
@@ -234,7 +225,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
           <div class="padwrap" style="margin-top:14px">
             <svg id="pad" viewBox="0 0 100 100" role="img" aria-label="Ô viết chữ"></svg>
             <div class="stamp" id="stamp" aria-hidden="true">
-              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--stamp)" stroke-width="4"/><circle cx="50" cy="50" r="39" fill="none" stroke="var(--stamp)" stroke-width="1.5"/><text x="50" y="45" text-anchor="middle" font-family="Gowun Batang, serif" font-weight="700" font-size="21" fill="var(--stamp)">참</text><text x="50" y="70" text-anchor="middle" font-family="Gowun Batang, serif" font-weight="700" font-size="17" fill="var(--stamp)">잘했어요</text></svg>
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--stamp)" stroke-width="4"/><circle cx="50" cy="50" r="39" fill="none" stroke="var(--stamp)" stroke-width="1.5"/><text x="50" y="45" text-anchor="middle" font-family="var(--f-ko)" font-weight="700" font-size="21" fill="var(--stamp)">참</text><text x="50" y="70" text-anchor="middle" font-family="var(--f-ko)" font-weight="700" font-size="17" fill="var(--stamp)">잘했어요</text></svg>
             </div>
           </div>
           <div class="fb info" id="fb" role="status" style="margin-top:12px">Viết nét số 1 vào ô. Nét đang sáng màu xanh là nét cần viết, chấm tròn là điểm đặt bút.</div>
@@ -308,9 +299,9 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div class="panel player">
         <svg id="lkPad" viewBox="0 0 100 100" role="img" aria-label="Thứ tự nét"></svg>
         <div class="pctrl">
-          <button class="btn ghost" type="button" id="lkPrev" aria-label="Nét trước">‹</button>
+          <button class="btn ghost" type="button" id="lkPrev" aria-label="Nét trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="btn" type="button" id="lkPlay">Phát</button>
-          <button class="btn ghost" type="button" id="lkNext" aria-label="Nét sau">›</button>
+          <button class="btn ghost" type="button" id="lkNext" aria-label="Nét sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <button class="btn ghost" type="button" id="lkSay">Nghe</button>
           <span class="count" id="lkCount"></span>
         </div>

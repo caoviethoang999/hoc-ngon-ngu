@@ -12,7 +12,7 @@
       if(!had){ had = true; return; }
       if(document.getElementById("hmNew")) return;
       var b = document.createElement("div"); b.id = "hmNew"; b.setAttribute("role", "status");
-      b.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;display:flex;gap:12px;align-items:center;background:#1c1b1f;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;font:500 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);max-width:calc(100% - 24px)";
+      b.style.cssText = "position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99999;display:flex;gap:12px;align-items:center;background:#1c1b1f;color:#fff;padding:10px 12px 10px 16px;border-radius:8px;font:500 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);max-width:calc(100% - 24px)";
       b.innerHTML = '<span>Đã có bản cập nhật mới.</span><button type="button" style="font:600 14px system-ui,sans-serif;border:0;border-radius:8px;padding:8px 12px;background:#fff;color:#1c1b1f;cursor:pointer">Tải lại</button>';
       b.querySelector("button").onclick = function(){ location.reload(); };
       document.body.appendChild(b);

@@ -4,43 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Học tiếng Anh — bản offline</title>
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="nhan-vo.css">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f7a5a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Anh">
 <style>
-:root{--bg:#f7f5f0;--card:#fff;--ink:#1d1c1a;--mute:#5f5b54;--line:#e3ded4;--c:#0f7a5a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:40px 20px 48px}
-.nat{font-family:"Be Vietnam Pro",sans-serif;color:var(--c);font-size:18px}
-h1{font-size:clamp(30px,6vw,42px);line-height:1.15;margin:2px 0 8px;letter-spacing:-.01em}
-.lead{color:var(--mute);margin:0}
-ul{list-style:none;margin:24px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px}
-li{border-top:1px solid var(--line)}
-li:first-child{border-top:0}
-a{display:block;padding:14px 18px;color:inherit;text-decoration:none;min-height:44px}
-a b{display:block;font-weight:600;font-size:17px}
-a small{display:block;color:var(--mute);font-size:14px}
-a:hover b,a:focus-visible b{color:var(--c);text-decoration:underline}
-a.main b{color:var(--c)}
-footer{margin-top:24px;color:var(--mute);font-size:13px}
-.inst{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-.inst[hidden]{display:none}
-.inst b{display:block;font-size:16px}
-.inst p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.ibtn{appearance:none;font:inherit;font-weight:600;background:var(--c);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;margin-top:10px;cursor:pointer}
-.ibtn:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 40%,transparent);outline-offset:2px}
-.ok{color:#15803d;font-weight:600}
+body{margin:0;padding-bottom:0;background:var(--nen);color:var(--muc);font:16px/1.55 var(--f-giao-dien)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.nv-bia{padding:calc(24px + env(safe-area-inset-top,0px)) 0 32px}
+.nv-nhan p{margin:12px 0 0;font-size:15px;color:var(--mo)}
+.chinh,.ibtn{display:grid;place-items:center;width:100%;min-height:52px;margin-top:20px;border:0;border-radius:8px;background:var(--bia);color:#fff;font:600 17px/1.3 var(--f-giao-dien);text-decoration:none;cursor:pointer}
+.chinh:hover,.ibtn:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--mau);outline-offset:2px}
+.muc{list-style:none;margin:8px 0 0;padding:0}
+.muc a{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 0;border-bottom:1.5px dotted var(--ke-dam);color:inherit;text-decoration:none;font-weight:600;font-size:17px;line-height:1.4}
+.muc span{margin-right:auto}
+.muc small{display:block;font-weight:400;font-size:15px;color:var(--mo)}
+.muc svg{width:20px;height:20px;fill:none;stroke:var(--mo);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muc a:hover span{color:var(--mau)}
+.lead{margin:24px 0 0;color:var(--mo);font-size:15px}
+.inst{margin-top:24px;padding:16px;background:var(--giay2);border-radius:8px}
+.inst[hidden],.ibtn[hidden]{display:none}
+.inst b{display:block}
+.inst p{margin:4px 0 0;color:var(--mo);font-size:15px}
+.ibtn{width:auto;padding:0 20px;min-height:48px;margin-top:12px;font-size:16px}
+footer{margin:24px 0;color:var(--mo);font-size:13px}
+.ok{color:var(--dung);font-weight:600}
 </style>
 </head>
 <body>
+<section class="nv-bia"><div class="wrap">
+  <div class="nv-nhan"><div>
+    <h1>Học tiếng Anh</h1>
+    <span class="nv-dau-son" lang="en" aria-hidden="true">A</span>
+    <a class="chinh" href="luyen/index.html">Vào bài hôm nay</a>
+    <p>Bài hôm nay, ôn lặp ngắt quãng, Việt → Anh, kiểm tra câu</p>
+  </div></div>
+</div></section>
 <div class="wrap">
-  <div class="nat">English</div>
-  <h1>Học tiếng Anh</h1>
-  <p class="lead">Bản offline: dữ liệu, phông chữ và bài tập nằm sẵn trong thư mục này, không cần mạng.</p>
-  <ul>
-      <li><a class="main" href="luyen/index.html"><b>Luyện tiếng Anh mỗi ngày</b><small>Bài hôm nay, ôn lặp ngắt quãng, Việt → Anh, kiểm tra câu</small></a></li>
-      <li><a href="ngu-phap/index.html"><b>Ngữ pháp và từ vựng tiếng Anh</b><small>9.775 từ A1–C2, 266 mẫu ngữ pháp, bất quy tắc, phát âm</small></a></li>
+  <ul class="muc">
+    <li><a href="ngu-phap/index.html"><span>Ngữ pháp và từ vựng tiếng Anh<small>9.775 từ A1–C2, 266 mẫu ngữ pháp, bất quy tắc, phát âm</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
   </ul>
+  <p class="lead">Bản offline: dữ liệu, phông chữ và bài tập nằm sẵn trong thư mục này, không cần mạng.</p>
   <div class="inst" id="inst" hidden>
     <b id="iTitle">Cài lên máy để dùng không cần mạng</b>
     <p id="iText"></p>

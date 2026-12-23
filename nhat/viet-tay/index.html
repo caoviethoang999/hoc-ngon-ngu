@@ -1,70 +1,39 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../fonts/fonts.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#b3261e"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Nhật"><script src="../offline.js"></script></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../nhan-vo.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#b3261e"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Nhật"><script src="../offline.js"></script></head><body>
 <title>Luyện Viết Kana Kanji</title>
 <style>
   :root{
-    --ground:#E8ECF0; --surface:#FFFFFF; --surface-2:#F4F6F9;
-    --ink:#16222E; --muted:#5C6B79; --line:#D2DAE2; --line-soft:#E4EAF0;
-    --accent:#27477F; --accent-ink:#27477F; --accent-soft:#DEE6F4; --on-accent:#FFFFFF;
-    --good:#256D4E; --good-soft:#DCEFE4;
-    --bad:#AE3228; --bad-soft:#F7E2DF;
-    --ghost:#C9D3DE;
-    --shadow:0 1px 2px rgba(22,34,46,.06), 0 8px 24px -16px rgba(22,34,46,.35);
-    --f-display:"Shippori Mincho","Noto Serif JP",Georgia,serif;
-    --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --ground:var(--nen); --surface:var(--giay); --surface-2:var(--giay2);
+    --ink:var(--muc); --muted:var(--mo); --line:var(--ke); --line-soft:var(--ke);
+    --accent:var(--mau); --accent-ink:var(--mau); --accent-soft:var(--nhat-mau); --on-accent:#fff;
+    --good:var(--dung); --good-soft:var(--dung-nhat); --bad:var(--sai); --bad-soft:var(--sai-nhat);
+    --warm:var(--mo); --warm-soft:var(--giay2); --ghost:var(--ke-dam); --shadow:none;
+    --f-display:var(--f-giao-dien); --f-body:var(--f-giao-dien);
     --f-jp:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --ground:#0F1720; --surface:#17212C; --surface-2:#1D2935;
-      --ink:#E3EAF1; --muted:#93A3B2; --line:#2A3743; --line-soft:#222E3A;
-      --accent:#89ABE8; --accent-ink:#A9C3F2; --accent-soft:#1E2E46; --on-accent:#0F1720;
-      --good:#6FC79C; --good-soft:#163024;
-      --bad:#E98A7E; --bad-soft:#341D1A;
-      --ghost:#31414F;
-      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.9);
-    }
-  }
-  :root[data-theme="dark"]{
-    --ground:#0F1720; --surface:#17212C; --surface-2:#1D2935;
-    --ink:#E3EAF1; --muted:#93A3B2; --line:#2A3743; --line-soft:#222E3A;
-    --accent:#89ABE8; --accent-ink:#A9C3F2; --accent-soft:#1E2E46; --on-accent:#0F1720;
-    --good:#6FC79C; --good-soft:#163024;
-    --bad:#E98A7E; --bad-soft:#341D1A;
-    --ghost:#31414F;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.9);
   }
 
   *{box-sizing:border-box}
   body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
   @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 
-  .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;
-    background:color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .bar-in{max-width:900px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .brand{font-family:var(--f-display);font-weight:700;font-size:17px;margin-right:auto;display:flex;align-items:baseline;gap:8px}
-  .brand .jp{font-family:var(--f-jp);color:var(--accent-ink)}
-  .chip{font-family:var(--f-body);font-size:12.5px;font-weight:600;cursor:pointer;
-    background:var(--surface-2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 12px}
-  .chip:focus-visible,.btn:focus-visible,.seg button:focus-visible,.deckgrid button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 
   .wrap{max-width:900px;margin:0 auto;padding:0 16px;padding-block:18px 60px}
-  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;box-shadow:var(--shadow)}
   .panel h2{font-family:var(--f-display);font-size:19px;margin:0 0 4px;font-weight:700}
   .panel p.sub{margin:0 0 14px;color:var(--muted);font-size:14px}
-  .lbl{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
+  .lbl{font-size:11.5px;font-weight:700;color:var(--muted);margin:16px 0 7px}
   .lbl:first-child{margin-top:0}
   .seg{display:flex;gap:6px;flex-wrap:wrap}
   .seg button,.deckgrid button{font-family:var(--f-body);font-size:14px;font-weight:600;cursor:pointer;text-align:left;
-    background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 14px}
+    background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 14px}
   .seg button small,.deckgrid button small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:1px}
   .seg button[aria-pressed="true"],.deckgrid button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
   .seg button[aria-pressed="true"] small,.deckgrid button[aria-pressed="true"] small{color:var(--accent-ink);opacity:.8}
   .deckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px}
-  .deckgroup{font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 6px;letter-spacing:.04em}
+  .deckgroup{font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 6px;}
   .deckgroup:first-child{margin-top:0}
   .btn{font-family:var(--f-body);font-weight:600;font-size:15px;cursor:pointer;
-    background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:10px;padding:11px 20px}
+    background:var(--bia);color:#fff;border:1px solid var(--bia);border-radius:8px;padding:11px 20px}
   .btn:hover{filter:brightness(1.08)}
   .btn.ghost{background:transparent;color:var(--muted);border-color:var(--line);font-size:13.5px;padding:8px 14px}
   .btn.ghost:hover{color:var(--ink);border-color:var(--accent)}
@@ -80,8 +49,8 @@
   .prompt .mean{font-size:13.5px;color:var(--muted)}
   .prompt .target{font-family:var(--f-jp);font-size:30px;font-weight:700;line-height:1.1}
   .stage{position:relative;width:100%;margin:0 auto;touch-action:none}
-  #pad{display:block;width:100%;border-radius:12px;cursor:crosshair;touch-action:none}
-  .flash{position:absolute;inset:0;border-radius:12px;pointer-events:none;opacity:0}
+  #pad{display:block;width:100%;border-radius:8px;cursor:crosshair;touch-action:none}
+  .flash{position:absolute;inset:0;border-radius:8px;pointer-events:none;opacity:0}
   .flash.ok{background:var(--good-soft);animation:fade .45s ease-out}
   .flash.no{background:var(--bad-soft);animation:fade .45s ease-out}
   @keyframes fade{from{opacity:.85}to{opacity:0}}
@@ -99,7 +68,7 @@
   .controls{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 
   .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:4px 0 16px}
-  .stat{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:11px 13px}
+  .stat{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:8px;padding:11px 13px}
   .stat b{display:block;font-size:24px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
   .stat span{font-size:12px;color:var(--muted)}
   .redo-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -110,7 +79,7 @@
   .foot a{color:var(--accent-ink)}
 /* nhật ký luyện viết */
 .tr-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 12px}
-.tr-sum div{background:var(--surface-2);border-radius:10px;padding:9px 10px}
+.tr-sum div{background:var(--surface-2);border-radius:8px;padding:9px 10px}
 .tr-sum b{display:block;font-size:21px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
 .tr-sum span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
 .tr-empty{font-size:13.5px;color:var(--muted);margin:4px 0 8px}
@@ -121,25 +90,48 @@
 .tr-top b{font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .tr-top b.ok{color:var(--good)}
 .tr-lab{font-size:12.5px;color:var(--muted);margin-top:2px}
-.tr-w{font-size:17px;color:var(--bad);margin-top:3px;letter-spacing:.06em;word-break:break-all}
+.tr-w{font-size:17px;color:var(--bad);margin-top:3px;word-break:break-all}
 .tr-more{background:none;border:0;color:var(--accent);font:inherit;font-size:13px;font-weight:600;padding:8px 0 0;cursor:pointer}
 .tr-where{font-size:12.5px;color:var(--muted);margin:12px 0 0;padding-left:10px;border-left:3px solid var(--good)}
 .tr-where.local,.tr-where.none{border-left-color:var(--bad)}
 .tr-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tr-reset.armed{border-color:var(--bad);color:var(--bad)}
-.resume{border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.resume{border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:12px 14px;margin-bottom:16px}
 .resume p{margin:0 0 10px;font-size:14px}
 .resume .row{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:420px){ .tr-sum{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+.wrap{max-width:860px}
+.thoat{background:none!important;border-color:#fff!important;color:#fff!important;font-size:14px!important;padding:8px 12px!important;min-height:44px}
+.panel{border:0;border-radius:0;padding:0;background:none}
+.panel h2{font-size:22px}
+.panel + .panel,.panel[style]{border-top:1px solid var(--line);padding-top:24px;margin-top:32px!important}
+.panel p.sub{font-size:15px}
+.lbl{font-size:16px;color:var(--ink);margin:24px 0 8px}
+.deckgroup{font-size:14px}
+.seg button,.deckgrid button{min-height:48px;font-size:15px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px}
+.seg button:hover,.deckgrid button:hover{border-color:var(--accent)}
+.seg button[aria-pressed="true"],.deckgrid button[aria-pressed="true"]{background:var(--bia);border-color:var(--bia);color:#fff}
+.seg button small,.deckgrid button small{font-size:13px}
+.seg button[aria-pressed="true"] small,.deckgrid button[aria-pressed="true"] small{color:#fff;opacity:1}
+.btn{min-height:44px;border-radius:8px}
+.btn.wide{min-height:52px;font-size:17px}
+#pad{border:2px solid var(--accent);border-radius:4px}
+.flash{border-radius:4px}
+.stat,.tr-sum div{background:none;border:0;border-bottom:1.5px dotted var(--ke-dam);border-radius:0;padding:8px 0}
+.stat span,.tr-sum span,.tr-lab,.tr-where,.tip,.foot{font-size:13px}
+.tr-where{border:0;padding:0}
+.tr-list li{border-bottom:1.5px dotted var(--ke-dam)}
+.foot{text-align:left}
 </style>
 
-<div class="bar">
-  <div class="bar-in">
-    <div class="brand"><span class="jp">書く</span> Luyện viết</div>
-    <button class="chip" type="button" id="themeBtn">Giao diện</button>
-    <button class="chip" type="button" id="quitBtn" hidden>Thoát buổi luyện</button>
-  </div>
-</div>
+<header class="nv-dau"><div class="nv-trong">
+  <a class="nv-nut nv-ve" href="../index.html" aria-label="Về trang tiếng Nhật"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <h1 class="nv-ten">Luyện viết tay</h1>
+  <button class="btn thoat" type="button" id="quitBtn" hidden>Thoát buổi luyện</button>
+  <button class="nv-nut doi-nen" id="themeBtn" type="button" aria-label="Đổi nền sáng, tối"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  <nav class="nv-day" aria-label="Các phần của app tiếng Nhật"><a href="../luyen/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 12l2 2 4-5"/></svg>Hôm nay</a><a href="../luyen/index.html#ke-hoach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg>Kế hoạch</a><a href="../kho/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-4.600-2-8-2v14c3.400 0 6 .4 8 2 2-1.600 4.600-2 8-2V4c-3.400 0-6 .4-8 2zM12 6v14"/></svg>Kho từ</a><a href="../tra-cuu/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></svg>Ngữ pháp</a><a href="../viet-tay/index.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19.500 7.500l-3-3L5 16zM14 7l3 3"/></svg>Viết tay</a></nav>
+</div></header>
 
 <div class="wrap">
   <div id="setup">

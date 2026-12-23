@@ -5,18 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ngữ pháp và từ vựng tiếng Anh</title>
 <style>
-/* VOICE: sổ tay tra cứu của người tự học, gọn và tin được.
-   IDEA: cuốn từ điển học sinh: thẻ cấp độ như mép tab giấy màu, từ in đậm, phiên âm nghiêng.
-   PICTURE: thang cấp A1 → C2 như các tab giấy, đếm số từ và mẫu ngữ pháp mỗi cấp; bấm là lọc.
-   COLOUR and TYPE: giấy trắng, mực đen, lục lam tiếng Anh #0b7a75 làm màu chính, sáu sắc độ cho sáu cấp. Be Vietnam Pro; Noto Sans cho IPA.
-   LAYOUT: đầu trang là thang cấp; dưới là tab Ngữ pháp, Từ vựng, Bất quy tắc, Cụm động từ, Phát âm; danh sách dạng thẻ. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#111417);--ink:light-dark(#18202a,#e8ecef);--mute:light-dark(#5b6672,#9eaab5);
---line:light-dark(#e2e6e8,#283038);--card:light-dark(#f5f8f8,#182025);--acc:light-dark(#0b7a75,#4fd1c5);--acc2:light-dark(#e6f4f2,#123533);
---ok:light-dark(#18794e,#4cc38a);--bad:light-dark(#c8322a,#ff7a6e);
---l1:light-dark(#a8e6da,#1f5f57);--l2:light-dark(#6fd0c0,#247068);--l3:light-dark(#22958a,#2a8279);--l4:light-dark(#127e76,#33988e);--l5:light-dark(#0b6863,#41b0a5);--l6:light-dark(#064a47,#5fcabf);
---f:"Be Vietnam Pro",system-ui,sans-serif;--fi:"Noto Sans","Segoe UI","Lucida Sans Unicode",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:var(--nen);--ink:var(--muc);--mute:var(--mo);--line:var(--ke);--card:var(--giay2);--acc:var(--mau);--acc2:var(--nhat-mau);--ok:var(--dung);--bad:var(--sai);
+--f:var(--f-giao-dien);--fi:"Noto Sans","Segoe UI","Lucida Sans Unicode",sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -30,56 +20,38 @@ button{cursor:pointer}
 header.hd{padding-top:clamp(24px,4vw,48px);padding-bottom:18px}
 .hd .lead{color:var(--mute);max-width:66ch;margin:10px 0 0}
 .hd .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:inherit;font-weight:600;text-decoration:none}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-:root[data-theme=dark] .btn.pri{color:#071513}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#071513}}
-/* level ladder */
-.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin-top:22px}
-.rung{border:0;border-radius:12px 12px 0 0;padding:12px 10px 10px;text-align:left;color:#fff;background:var(--c);display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(70px + var(--h) * 1px);position:relative;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
-.rung[data-on=false]{opacity:.38}
-.rung b{font-size:22px;line-height:1}
-.rung span{font-size:13px;opacity:.95}
-.rung:nth-child(-n+2){color:#063b38}
-:root[data-theme=dark] .rung,:root[data-theme=dark] .rung:nth-child(-n+2){color:#eafffb}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rung,:root:not([data-theme=light]) .rung:nth-child(-n+2){color:#eafffb}}
-.base{height:6px;background:var(--acc);border-radius:0 0 6px 6px}
-.ladhint{font-size:13px;color:var(--mute);margin-top:8px}
-@media(max-width:560px){.rung{padding:8px 6px}.rung b{font-size:18px}.rung span{font-size:11px}}
-/* tabs */
-.tabs{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:22px}
-.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:inherit;font-weight:600;text-decoration:none}
+.btn.pri{background:var(--bia);border-color:var(--bia);color:#fff}
 .tab{flex:none;border:0;background:none;padding:14px 14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;min-height:48px}
 .tab[aria-selected=true]{border-color:var(--acc);color:var(--acc)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
-.tools input[type=search]{flex:1 1 240px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;font-size:16px;background:var(--bg)}
-.tools select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;background:var(--bg)}
+.tools input[type=search]{flex:1 1 240px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:8px 14px;font-size:16px;background:var(--bg)}
+.tools select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px;background:var(--bg)}
 .tg{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
 .tg input{width:20px;height:20px;accent-color:var(--acc)}
 .count{font-size:13px;color:var(--mute);margin:0 0 10px}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.w{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;background:var(--bg);position:relative}
+.w{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:4px;background:var(--bg);position:relative}
 .w.known{background:var(--acc2)}
 .w .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-right:84px}
 .w .hw{font-size:19px;font-weight:700}
 .w .pos{font-size:13px;color:var(--mute)}
-.w .lv{font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--c);color:#fff}
-.w[style*="l1"] .lv,.w[style*="l2"] .lv{color:#063b38}
+.w .lv{font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--nhat-mau);color:var(--mau)}
 .w .vi{font-size:16px}
 .hide .w .vi,.hide .w .exvi{filter:blur(6px);cursor:pointer}
 .hide .w.show .vi,.hide .w.show .exvi{filter:none}
 .w .ex{font-size:15px;color:var(--ink);margin-top:2px}
 .w .exvi{font-size:14px;color:var(--mute)}
 .w .acts{position:absolute;top:8px;right:8px;display:flex;gap:4px}
-.ic{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.ic{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
 .ic svg{width:18px;height:18px}
-.ic[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ic[aria-pressed=true]{background:var(--bia);border-color:var(--bia);color:#fff}
 .more{display:flex;justify-content:center;margin:16px 0 8px}
 /* grammar */
 .glv{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
 .glv h2{font-size:22px}
-.g{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.g{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
 .g h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .g .grp{font-size:13px;color:var(--mute);font-weight:500}
 .g p{margin:6px 0 0}
@@ -88,7 +60,7 @@ header.hd{padding-top:clamp(24px,4vw,48px);padding-bottom:18px}
 .try{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .try .q{font-weight:500}
 .try .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.try button{min-height:40px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+.try button{min-height:40px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card)}
 .try button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
 .try button.x{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
 /* tables */
@@ -103,26 +75,59 @@ td button{vertical-align:middle}
 /* pronunciation */
 .psec{margin:24px 0}
 .pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
-.pair{border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
-.pair button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.pair{border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
+.pair button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .pair small{grid-column:1/-1;text-align:center;color:var(--mute);font-family:var(--fi)}
 .sym{font-family:var(--fi);font-size:22px;font-weight:600;color:var(--acc)}
 footer{border-top:1px solid var(--line);margin-top:30px}
 footer p{font-size:13px;color:var(--mute);padding:18px 0;margin:0}
-.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-size:15px}
-@media (prefers-reduced-motion:no-preference){.rung{transition:opacity .2s}}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:8px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;font-size:15px}
+
+/* dải cấp bấm được và tab dưới bìa */
+.wrap{max-width:1152px}
+.hd{padding-top:24px}
+.hd h1{font-size:26px;line-height:1.25}
+.hd .lead{color:var(--mute);max-width:66ch;margin:8px 0 18px;font-size:15px}
+.hd .lead a{color:var(--mau);font-weight:600;text-underline-offset:3px}
+.nv-cap button{flex:1 1 0;min-width:52px;border:0;background:var(--nhat-mau);color:var(--mau);padding:8px 4px 8px 7px;text-align:left;font-weight:700;font-size:17px;line-height:1.3}
+.nv-cap button[aria-pressed=true]{background:var(--bia);color:#fff}
+.nv-cap button:hover{text-decoration:underline;text-underline-offset:3px}
+.nv-cap button:focus-visible{outline-offset:-3px}
+.nv-cap button[aria-pressed=true]:focus-visible{outline-color:#fff}
+.nv-cap button small{white-space:nowrap;font-size:11.5px}
+.ladhint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.tabs{position:sticky;top:56px;z-index:10;background:var(--nen);border-bottom:1px solid var(--line);margin-top:16px}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{padding:0 10px;font-size:15px;color:var(--mute)}
+.tools input[type=search],.tools select{border-color:var(--ke-dam);min-height:48px}
+.grid{gap:0 40px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.w,.g{border:0;border-bottom:1.5px dotted var(--ke-dam);border-radius:0;padding:14px 0;margin:0;background:none;align-content:start}
+.w.known{background:none}
+.w.known .hw{color:var(--ok)}
+.w .top{padding-right:100px}
+.w .hw{font-size:21px}
+.w .acts{right:0;top:10px}
+.ic{width:44px;height:44px}
+.g h3{font-size:18px}
+.try{border-top:0;padding-top:0}
+.try button{min-height:44px}
+footer .wrap{max-width:1152px}
+.tools select{flex:1 1 140px;min-width:0}
 </style>
-<link rel="stylesheet" href="../fonts/fonts.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0f7a5a"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Anh"><script src="../offline.js"></script></head>
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../nhan-vo.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0f7a5a"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiếng Anh"><script src="../offline.js"></script></head>
 <body>
-<header class="hd wrap">
+<header class="nv-dau"><div class="nv-trong">
+  <a class="nv-nut nv-ve" href="../index.html" aria-label="Về trang tiếng Anh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <p class="nv-ten">Tra cứu tiếng Anh</p>
+  <nav class="nv-day" aria-label="Các phần của app tiếng Anh"><a href="../luyen/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 12l2 2 4-5"/></svg>Hôm nay</a><a href="../luyen/index.html#ke-hoach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg>Kế hoạch</a><a href="../ngu-phap/index.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-4.600-2-8-2v14c3.400 0 6 .4 8 2 2-1.600 4.600-2 8-2V4c-3.400 0-6 .4-8 2zM12 6v14"/></svg>Tra cứu</a></nav>
+</div></header>
+<div class="hd wrap">
   <h1>Ngữ pháp và từ vựng tiếng Anh</h1>
-  <p class="lead">Kho tra cứu theo khung CEFR từ A1 đến C2: từ vựng có phiên âm Anh–Anh và Anh–Mỹ, nghĩa tiếng Việt, câu ví dụ; ngữ pháp có giải thích, ví dụ và câu thử; bảng động từ bất quy tắc, cụm động từ và phát âm. Bấm loa để nghe.</p>
-  <div class="links"><a class="btn pri" href="../luyen/index.html" target="_blank" rel="noopener">Luyện tập mỗi ngày</a><a class="btn" href="../luyen/index.html#lo-trinh">Lộ trình CEFR, IELTS, TOEIC</a></div>
-  <div class="ladder" id="ladder" role="group" aria-label="Chọn cấp độ"></div>
-  <div class="base" aria-hidden="true"></div>
-  <p class="ladhint" id="ladhint">Bấm vào cấp để bật hoặc tắt khi lọc. Chiều cao mỗi bậc theo số từ của cấp đó.</p>
-</header>
+  <p class="lead">Từ vựng có phiên âm Anh–Anh và Anh–Mỹ, nghĩa tiếng Việt, câu ví dụ; ngữ pháp có giải thích và câu thử. Bấm loa để nghe. <a href="../luyen/index.html#lo-trinh">Xem lộ trình CEFR, IELTS, TOEIC</a></p>
+  <div class="nv-cap" id="ladder" role="group" aria-label="Chọn cấp độ"></div>
+  <p class="ladhint" id="ladhint"></p>
+</div>
 <nav class="tabs" aria-label="Mục"><div class="wrap" role="tablist" id="tabs"></div></nav>
 <main class="wrap" id="main"><div class="empty">Đang tải dữ liệu…</div></main>
 <footer><div class="wrap"><p>Danh sách từ và cấp độ: CEFR-J Wordlist 1.5 (Tono Laboratory, TUFS — dùng miễn phí, có trích dẫn) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0), qua Open Language Profiles. Phiên âm: ipa-dict (MIT). Câu ví dụ có dịch lấy từ từ điển Anh–Việt trong gói tratu-core (ISC), một số câu ví dụ do Claude soạn. Nghĩa tiếng Việt, ngữ pháp, bảng bất quy tắc, cụm động từ và câu thử do Claude soạn; nên đối chiếu với Cambridge hoặc Oxford khi thấy chỗ nào lạ. Trang này chia sẻ theo CC BY-SA 4.0.</p></div></footer>
@@ -135,7 +140,6 @@ const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const LV = ["A1","A2","B1","B2","C1","C2"];
 const LVN = {A1:"Mới bắt đầu",A2:"Sơ cấp",B1:"Trung cấp",B2:"Trung cao",C1:"Cao cấp",C2:"Thành thạo",IELTS:"IELTS",TOEIC:"TOEIC",IT:"IT & công việc"};
-const LC = {A1:"var(--l1)",A2:"var(--l2)",B1:"var(--l3)",B2:"var(--l4)",C1:"var(--l5)",C2:"var(--l6)",IELTS:"var(--l5)",TOEIC:"var(--l4)",IT:"var(--l3)"};
 const POS = {n:"danh từ",v:"động từ",adj:"tính từ",adv:"trạng từ",prep:"giới từ",conj:"liên từ",pron:"đại từ",det:"từ hạn định",num:"số từ",modal:"động từ khuyết thiếu",int:"thán từ",part:"tiểu từ"};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("enref-" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -184,8 +188,7 @@ function ladder(){
   if(!D) return;
   const cnt = {}; LV.forEach(l => cnt[l] = 0); D.v.forEach(v => { if(cnt[v[0]] != null) cnt[v[0]]++; });
   const gc = {}; D.g.forEach(g => gc[g[0]] = (gc[g[0]] || 0) + 1);
-  const mx = Math.max(...Object.values(cnt));
-  $("ladder").innerHTML = LV.map((l, i) => `<button type="button" class="rung" data-lv="${l}" data-on="${st.lv.has(l)}" aria-pressed="${st.lv.has(l)}" style="--c:${LC[l]};--h:${Math.round(cnt[l] / mx * 90 + i * 8)}"><b>${l}</b><span>${cnt[l].toLocaleString("vi")} từ · ${gc[l] || 0} mẫu</span></button>`).join("");
+  $("ladder").innerHTML = LV.map(l => `<button type="button" data-lv="${l}" aria-pressed="${st.lv.has(l)}" style="flex-grow:${cnt[l]}">${l}<small>${cnt[l].toLocaleString("vi")} từ</small><small>${gc[l] || 0} mẫu</small></button>`).join("");
 }
 $("ladder").onclick = e => { const b = e.target.closest("[data-lv]"); if(!b) return; const l = b.dataset.lv; st.lv.has(l) ? st.lv.delete(l) : st.lv.add(l); if(!st.lv.size) st.lv.add(l); store.set("lv", [...st.lv]); st.shown = 60; ladder(); render(); };
 
@@ -203,6 +206,8 @@ function toolsHtml(extra){
 function bindQ(){ const q = $("q"); if(!q) return; q.oninput = () => { st.q = q.value; st.shown = 60; renderBody(); }; }
 
 /* từ vựng */
+/* kết quả tìm: trùng hẳn từ hoặc hẳn một nghĩa lên đầu, rồi trùng nguyên một từ, rồi các kết quả còn lại */
+const hang = (het, q) => het.split(/[;,/]/).some(x => x.trim() === q) ? 0 : (" " + het.replace(/[^\p{L}\p{N}]+/gu, " ") + " ").includes(" " + q + " ") ? 1 : 2;
 function vocabList(){
   const q = norm(st.q.trim());
   return D.v.map((v, i) => [v, i]).filter(([v]) => {
@@ -211,12 +216,12 @@ function vocabList(){
     if(st.onlyNew && known.has(v[1] + "|" + v[2])) return false;
     if(q) return norm(v[1] + " " + v[5]).includes(q);
     return true;
-  });
+  }).sort((a, b) => q ? hang(norm(a[0][1] + "; " + a[0][5]), q) - hang(norm(b[0][1] + "; " + b[0][5]), q) : 0);
 }
 function wordCard([v, i]){
   const k = v[1] + "|" + v[2], kn = known.has(k), w = v[1].split("/")[0];
   const ipa = (v[3] ? `<span class="ipa">UK /${esc(v[3])}/</span>` : "") + (v[4] ? ` <span class="ipa">US /${esc(v[4])}/</span>` : "");
-  return `<div class="w${kn ? " known" : ""}" style="--c:${LC[v[0]]}" data-i="${i}">
+  return `<div class="w${kn ? " known" : ""}" data-i="${i}">
     <div class="top"><span class="hw" lang="en">${esc(v[1])}</span><span class="pos">${esc(POS[v[2]] || v[2])}</span><span class="lv">${esc(v[0])}</span>${v[8] ? `<span class="pos">${esc(v[8])}</span>` : ""}</div>
     <div class="small">${ipa}</div>
     <div class="vi">${esc(v[5])}</div>
@@ -245,7 +250,7 @@ function renderGrammar(){
   for(const [g, i] of list){
     if(g[0] !== cur){ cur = g[0]; html += `<div class="glv"><h2>${esc(g[0])}</h2><span class="small">${esc(LVN[g[0]] || "")}</span></div>`; }
     const opts = [g[7], ...g[8]].sort(() => Math.random() - .5);
-    html += `<article class="g" style="--c:${LC[g[0]]}"><h3>${esc(g[2])}${g[1] ? `<span class="grp">${esc(g[1])}</span>` : ""}</h3>
+    html += `<article class="g"><h3>${esc(g[2])}${g[1] ? `<span class="grp">${esc(g[1])}</span>` : ""}</h3>
       <p>${esc(g[3])}</p>
       <p class="ex" lang="en">${esc(g[4])} <button class="ic" type="button" data-say="${esc(g[4])}" aria-label="Nghe" style="display:inline-grid;width:32px;height:32px">${SPK}</button></p><p class="exvi">${esc(g[5])}</p>
       <div class="try" data-ans="${esc(g[7])}"><div class="q" lang="en">Thử: ${esc(g[6])}</div><div class="opts">${opts.map(o => `<button type="button" data-opt="${esc(o)}" lang="en">${esc(o)}</button>`).join("")}</div></div>
@@ -276,7 +281,7 @@ function renderPhrasal(){
   const list = D.ph.filter(r => st.lv.has(r[1]) && (!q || norm(r.join(" ")).includes(q)));
   $("body").innerHTML = `<p class="count">${list.length} cụm động từ ở cấp đang chọn</p><div class="grid${st.hide ? " hide" : ""}">${list.map(r => {
     const k = "ph|" + r[0], kn = known.has(k);
-    return `<div class="w${kn ? " known" : ""}" style="--c:${LC[r[1]]}"><div class="top"><span class="hw" lang="en">${esc(r[0])}</span><span class="lv">${esc(r[1])}</span></div><div class="vi">${esc(r[2])}</div><div class="ex" lang="en">${esc(r[3])}</div><div class="exvi">${esc(r[4])}</div>
+    return `<div class="w${kn ? " known" : ""}"><div class="top"><span class="hw" lang="en">${esc(r[0])}</span><span class="lv">${esc(r[1])}</span></div><div class="vi">${esc(r[2])}</div><div class="ex" lang="en">${esc(r[3])}</div><div class="exvi">${esc(r[4])}</div>
     <div class="acts"><button class="ic" type="button" data-say="${esc(r[3])}" aria-label="Nghe">${SPK}</button><button class="ic" type="button" data-known="${esc(k)}" aria-pressed="${kn}" aria-label="Đánh dấu đã thuộc">${CHK}</button></div></div>`;
   }).join("") || '<div class="empty">Không có cụm nào khớp.</div>'}</div>`;
 }
@@ -299,7 +304,7 @@ function renderPron(){
 function render(){
   if(!D) return;
   const showLevels = st.tab === "vocab" || st.tab === "grammar" || st.tab === "phrasal";
-  $("ladhint").textContent = showLevels ? "Bấm vào cấp để bật hoặc tắt khi lọc. Chiều cao mỗi bậc theo số từ của cấp đó." : "Mục này không lọc theo cấp.";
+  $("ladhint").textContent = showLevels ? "Bấm vào cấp để bật hoặc tắt khi lọc. Độ rộng mỗi ô theo số từ của cấp đó." : "Mục này không lọc theo cấp.";
   let extra = "";
   if(st.tab === "vocab" || st.tab === "grammar"){
     extra += `<select id="set" aria-label="Bộ"><option value="cefr"${st.set === "cefr" ? " selected" : ""}>Theo cấp CEFR</option><option value="IELTS"${st.set === "IELTS" ? " selected" : ""}>Bộ IELTS</option><option value="TOEIC"${st.set === "TOEIC" ? " selected" : ""}>Bộ TOEIC</option><option value="IT"${st.set === "IT" ? " selected" : ""}>Bộ IT & công việc</option></select>`;
@@ -324,6 +329,8 @@ function renderBody(){
 function toast(m){ let t = document.querySelector(".toast"); if(!t){ t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); } t.textContent = m; setTimeout(() => t.remove(), 2400); }
 
 const h0 = location.hash.slice(1); if(TABS.some(t => t[0] === h0)) st.tab = h0;
+/* mở từ ô tra cứu ở trang luyện: ?q=… hoặc ?lv=A1 */
+{ const u = new URLSearchParams(location.search); if(u.get("q")) st.q = u.get("q").trim(); if(LV.includes(u.get("lv"))) st.lv = new Set([u.get("lv")]); if((u.get("q") || u.get("lv")) && !h0) st.tab = "vocab"; }
 tabs();
 new Promise((ok, no) => { const el = document.createElement("script"); el.src = "data/en.js"; el.onload = () => window.DATA_en ? ok(window.DATA_en) : no(0); el.onerror = no; document.head.appendChild(el); }).then(j => { D = j; ladder(); render(); }).catch(() => { $("main").innerHTML = '<div class="empty">Không tải được dữ liệu. Thử tải lại trang.</div>'; });
 }
