@@ -322,6 +322,8 @@
 
 /* mục lục cuộn ngang ngay dưới bìa */
 html{scroll-padding-top:116px}
+.du-tu{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.du-tu a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .navchips{position:sticky;top:56px;z-index:10;display:flex;gap:4px;overflow-x:auto;padding:4px 12px;background:var(--nen);border-bottom:1px solid var(--line);scrollbar-width:none}
 .navchips a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:8px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap}
 .navchips a:hover{background:var(--accent-soft);color:var(--accent-ink)}
@@ -385,7 +387,7 @@ h3.blk{font-size:17px;color:var(--ink);margin:32px 0 12px}
       <a href="#s7">Chia động từ</a>
       <a href="#s8">Ngữ pháp N5</a>
       <a href="#s9">Ngữ pháp N4</a>
-      <a href="#s10">Từ vựng</a>
+      <a href="#s10">Từ vựng N5, N4</a>
       <a href="#s11">Ngữ pháp N3</a>
       <a href="#s12">Từ vựng N3</a>
       <a href="#s13">Ngữ pháp N2</a>
@@ -938,10 +940,11 @@ h3.blk{font-size:17px;color:var(--ink);margin:32px 0 12px}
   <section class="sec" id="s10">
     <div class="sec-head">
       <div>
-        <h2>Từ vựng cốt lõi</h2>
-        <p class="sub">Khoảng 150 từ dùng nhiều nhất, nhóm theo chủ đề để nói được ngay.</p>
+        <h2>Từ vựng cốt lõi N5, N4</h2>
+        <p class="sub">237 từ dùng nhiều nhất, nhóm theo chủ đề để nói được ngay.</p>
       </div>
     </div>
+    <p class="du-tu"><a class="btn" href="../kho/index.html?lv=5">Xem đủ 718 từ N5</a><a class="btn" href="../kho/index.html?lv=4">Xem đủ 668 từ N4</a></p>
     <div id="vocabWrap"></div>
 
     <div class="quizbox" data-quiz="vocab">
