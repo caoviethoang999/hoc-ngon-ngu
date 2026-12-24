@@ -31,7 +31,7 @@ Luyện và tra cứu quan trọng ngang nhau, chuyển qua lại trong lúc h�
 - Lời văn tiếng Việt ngắn, rõ việc cần làm.
 
 ## Evidence on Hand
-Nhật: 3.526 từ, 2.211 kanji, 730 mẫu ngữ pháp trong kho; trang Nihongo có 575 mẫu, 713 từ, 350 bài tập. Hàn: 11.026 từ, 337 mẫu. Anh: 10.153 từ, 266 mẫu. Không có số người dùng hay lời khen để trích dẫn.
+Nhật: 3.526 từ, 2.211 kanji, 730 mẫu ngữ pháp trong kho; trang Nihongo có 575 mẫu, 918 từ, 350 bài tập. Hàn: 11.026 từ, 337 mẫu. Anh: 10.153 từ, 266 mẫu. Không có số người dùng hay lời khen để trích dẫn.
 
 ## Product Principles
 - Mở app là thấy việc hôm nay, và ô tra cứu cách một lần chạm.

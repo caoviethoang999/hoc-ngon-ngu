@@ -387,7 +387,8 @@ h3.blk{font-size:17px;color:var(--ink);margin:32px 0 12px}
       <a href="#s7">Chia động từ</a>
       <a href="#s8">Ngữ pháp N5</a>
       <a href="#s9">Ngữ pháp N4</a>
-      <a href="#s10">Từ vựng N5, N4</a>
+      <a href="#s10">Từ vựng N5</a>
+      <a href="#s10b">Từ vựng N4</a>
       <a href="#s11">Ngữ pháp N3</a>
       <a href="#s12">Từ vựng N3</a>
       <a href="#s13">Ngữ pháp N2</a>
@@ -401,10 +402,10 @@ h3.blk{font-size:17px;color:var(--ink);margin:32px 0 12px}
     <h1>Học <span class="jp">ひらがな</span> đến ngữ pháp <span class="jp">N1</span> trong một trang</h1>
     <p>Bảng chữ cái bấm là nghe, hoạt ảnh thứ tự nét, cấu trúc câu, bảng chia động từ, 575 mẫu ngữ pháp từ N5 đến N1, số đếm và từ vựng cốt lõi — kèm 350 bài tập tự chấm. Lưu trang này về máy là học được khi không có mạng.</p>
     <div class="hero-meta">
-      <span class="tag"><b>16</b> mục kiến thức</span>
+      <span class="tag"><b>17</b> mục kiến thức</span>
       <span class="tag"><b>350</b> bài tập có đáp án</span>
       <span class="tag"><b>575</b> mẫu ngữ pháp N5 → N1</span>
-      <span class="tag"><b>713</b> từ vựng theo chủ đề</span>
+      <span class="tag"><b>918</b> từ vựng theo chủ đề</span>
     </div>
   </header>
 
@@ -940,16 +941,27 @@ h3.blk{font-size:17px;color:var(--ink);margin:32px 0 12px}
   <section class="sec" id="s10">
     <div class="sec-head">
       <div>
-        <h2>Từ vựng cốt lõi N5, N4</h2>
-        <p class="sub">237 từ dùng nhiều nhất, nhóm theo chủ đề để nói được ngay.</p>
+        <h2>Từ vựng N5</h2>
+        <p class="sub">223 từ dùng nhiều nhất, nhóm theo chủ đề để nói được ngay.</p>
       </div>
     </div>
-    <p class="du-tu"><a class="btn" href="../kho/index.html?lv=5">Xem đủ 718 từ N5</a><a class="btn" href="../kho/index.html?lv=4">Xem đủ 668 từ N4</a></p>
+    <p class="du-tu"><a class="btn" href="../kho/index.html?lv=5">Xem đủ 718 từ N5</a></p>
     <div id="vocabWrap"></div>
 
     <div class="quizbox" data-quiz="vocab">
-      <div class="quizbox-head"><span class="t">Bài tập từ vựng</span><span class="score">0 / 10</span></div>
+      <div class="quizbox-head"><span class="t">Bài tập từ vựng N5</span><span class="score">0 / 10</span></div>
     </div>
+  </section>
+
+  <section class="sec" id="s10b">
+    <div class="sec-head">
+      <div>
+        <h2>Từ vựng N4</h2>
+        <p class="sub">219 từ hay gặp ở cấp N4, nhóm theo chủ đề.</p>
+      </div>
+    </div>
+    <p class="du-tu"><a class="btn" href="../kho/index.html?lv=4">Xem đủ 668 từ N4</a></p>
+    <div id="vocabN4Wrap"></div>
   </section>
 
   <!-- ================= 11. NGỮ PHÁP N3 ================= -->
@@ -1567,7 +1579,108 @@ const vocab = [
     ["それに","","hơn nữa"],["じゃあ","","vậy thì"],["ところで","","nhân tiện"],["まず","","trước tiên"]
   ]}
 ];
+/* 14 từ cấp N4 trong danh sách trên chuyển sang mục Từ vựng N4 */
+const sangN4 = new Set(["くうこう", "しんせつ", "おつり", "かいぎ", "パソコン", "かいぎしつ", "のど", "ねつ", "ぜんぜん", "たいてい", "だから", "たとえば", "それに", "まず"]);
 document.getElementById("vocabWrap").innerHTML = vocab.map(g=>`
+  <div class="vocab-group">
+    <h4>${g.t}</h4>
+    <div class="vocab-grid">
+      ${g.w.filter(w=>!sangN4.has(w[0])).map(w=>`<div class="vcard">
+        <div class="vk">${w[0]}${w[1]?`<span class="vkj">${w[1]}</span>`:""}</div>
+        <div class="vm">${w[2]}</div>
+      </div>`).join("")}
+    </div>
+  </div>`).join("");
+
+/* ============ TỪ VỰNG N4 (lấy từ Kho từ) ============ */
+const vocabN4 = [
+  {t:"Con người", w:[
+    ["おや","親","bố mẹ"],["おっと","夫","chồng"],["つま","妻","vợ (của mình)"],["ごしゅじん","ご主人","chồng (của người khác)"],
+    ["おじょうさん","お嬢さん","con gái (của người khác)"],["そふ","祖父","ông"],["そぼ","祖母","bà"],["あかちゃん","赤ちゃん","em bé"],
+    ["かれ","彼","anh ấy; bạn trai"],["かのじょ","彼女","cô ấy; bạn gái"],["ぼく","僕","tớ, mình (nam dùng)"],["だんせい","男性","nam giới"],
+    ["じょせい","女性","nữ giới"],["きゃく","客","khách"],["みな","皆","mọi người"],["おかねもち","お金持ち","người giàu"]
+  ]},
+  {t:"Nghề nghiệp và công việc", w:[
+    ["しゃちょう","社長","giám đốc"],["ぶちょう","部長","trưởng bộ phận"],["かちょう","課長","trưởng phòng"],["てんいん","店員","nhân viên bán hàng"],
+    ["こうむいん","公務員","công chức"],["うんてんしゅ","運転手","tài xế"],["はいしゃ","歯医者","nha sĩ"],["かいぎ","会議","cuộc họp"],
+    ["かいぎしつ","会議室","phòng họp"],["うけつけ","受付","quầy lễ tân"],["じむしょ","事務所","văn phòng"],["アルバイト","","việc làm thêm"],
+    ["れんらく","連絡","liên lạc"],["ようじ","用事","việc bận"],["よてい","予定","dự định, lịch"],["パソコン","","máy tính cá nhân"]
+  ]},
+  {t:"Trường học", w:[
+    ["しょうがっこう","小学校","trường tiểu học"],["ちゅうがっこう","中学校","trường cấp hai"],["こうこうせい","高校生","học sinh cấp ba"],["だいがくせい","大学生","sinh viên đại học"],
+    ["にゅうがくする","入学する","nhập học"],["そつぎょう","卒業","tốt nghiệp"],["しけん","試験","kỳ thi"],["よしゅう","予習","chuẩn bị bài trước"],
+    ["はつおん","発音","phát âm"],["ぶんぽう","文法","ngữ pháp"],["かいわ","会話","hội thoại"],["じてん","辞典","từ điển"],
+    ["こたえ","答","câu trả lời"],["せつめい","説明","giải thích"],["せんもん","専門","chuyên ngành"],["にっき","日記","nhật ký"],
+    ["れきし","歴史","lịch sử"],["ちり","地理","địa lý"],["かがく","科学","khoa học"]
+  ]},
+  {t:"Nhà cửa và đồ dùng", w:[
+    ["ふとん","布団","nệm futon"],["たたみ","畳","chiếu tatami"],["おしいれ","押し入れ","tủ âm tường"],["ひきだし","引き出し","ngăn kéo"],
+    ["かべ","壁","bức tường"],["おくじょう","屋上","sân thượng"],["かがみ","鏡","cái gương"],["けしゴム","消しゴム","cục tẩy"],
+    ["てぶくろ","手袋","găng tay"],["したぎ","下着","đồ lót"],["ゆびわ","指輪","chiếc nhẫn"],["きもの","着物","kimono"],
+    ["すいどう","水道","nước máy"],["れいぼう","冷房","điều hòa làm mát"],["だんぼう","暖房","lò sưởi, điều hòa ấm"],["おもちゃ","","đồ chơi"],
+    ["プレゼント","","món quà"]
+  ]},
+  {t:"Đi lại và nơi chốn", w:[
+    ["くうこう","空港","sân bay"],["みなと","港","cảng"],["ちゅうしゃじょう","駐車場","bãi đỗ xe"],["びじゅつかん","美術館","bảo tàng mỹ thuật"],
+    ["どうぶつえん","動物園","vườn thú"],["きょうかい","教会","nhà thờ"],["りょかん","旅館","nhà trọ kiểu Nhật"],["うりば","売り場","quầy bán hàng"],
+    ["こうつう","交通","giao thông"],["のりもの","乗り物","phương tiện đi lại"],["とっきゅう","特急","tàu tốc hành"],["きゅうこう","急行","tàu nhanh"],
+    ["うんてんする","運転する","lái xe"],["よやく","予約","đặt trước"],["おみやげ","お土産","quà lưu niệm"],["じゅうしょ","住所","địa chỉ"],
+    ["いなか","田舎","quê, nông thôn"],["ばしょ","場所","địa điểm"]
+  ]},
+  {t:"Ăn uống và mua sắm", w:[
+    ["あじ","味","vị"],["こめ","米","gạo"],["みそ","味噌","tương miso"],["ぶどう","","nho"],
+    ["サラダ","","salad"],["サンドイッチ","","bánh mì kẹp"],["ステーキ","","bít tết"],["ごちそう","","bữa thịnh soạn; chiêu đãi"],
+    ["しょくりょうひん","食料品","thực phẩm"],["しなもの","品物","hàng hóa"],["レジ","","quầy thu ngân"],["おつり","","tiền thừa"]
+  ]},
+  {t:"Cơ thể và sức khỏe", w:[
+    ["ねつ","熱","sốt"],["のど","喉","cổ họng"],["ち","血","máu"],["かみ","髪","tóc"],
+    ["うで","腕","cánh tay"],["ちから","力","sức lực"],["ぐあい","具合","tình trạng sức khỏe"],["きぶん","気分","tâm trạng"],
+    ["けがする","","bị thương"],["なおる","治る","khỏi bệnh"],["やせる","痩せる","gầy đi"]
+  ]},
+  {t:"Thời tiết và thiên nhiên", w:[
+    ["きせつ","季節","mùa"],["たいふう","台風","bão"],["じしん","地震","động đất"],["てんきよほう","天気予報","dự báo thời tiết"],
+    ["くうき","空気","không khí"],["くも","雲","mây"],["ほし","星","ngôi sao"],["つき","月","mặt trăng"],
+    ["もり","森","khu rừng"],["はやし","林","rừng thưa"],["しま","島","hòn đảo"],["かいがん","海岸","bờ biển"],
+    ["いし","石","hòn đá"],["は","葉","lá cây"],["えだ","枝","cành cây"],["けしき","景色","phong cảnh"],
+    ["かじ","火事","hỏa hoạn"]
+  ]},
+  {t:"Động từ hay dùng", w:[
+    ["はじめる","始める","bắt đầu (cái gì)"],["きめる","決める","quyết định"],["きまる","決まる","được quyết định"],["えらぶ","選ぶ","chọn"],
+    ["さがす","探す","tìm"],["みつける","見つける","tìm ra"],["しらべる","調べる","tra cứu, điều tra"],["くらべる","比べる","so sánh"],
+    ["かたづける","片付ける","dọn dẹp, cất đi"],["すてる","捨てる","vứt bỏ"],["ひろう","拾う","nhặt"],["こわす","壊す","làm hỏng"],
+    ["こわれる","壊れる","bị hỏng"],["たてる","建てる","xây"],["そだてる","育てる","nuôi dạy"],["とどける","届ける","giao, chuyển đến"],
+    ["おくる","送る","gửi; tiễn"],["つたえる","伝える","truyền đạt"],["しらせる","知らせる","thông báo"],["もらう","","nhận"],
+    ["あげる","","cho, tặng"],["くれる","","cho (tôi)"],["まちがえる","間違える","nhầm lẫn"],["なれる","慣れる","quen với"],
+    ["かよう","通う","đi lại thường xuyên"],["ひっこす","引っ越す","chuyển nhà"],["とまる","泊まる","nghỉ lại qua đêm"],["よる","寄る","ghé qua"],
+    ["むかえる","迎える","đón"],["にげる","逃げる","bỏ trốn"]
+  ]},
+  {t:"Cảm xúc và thái độ", w:[
+    ["おもう","思う","nghĩ, cảm thấy"],["よろこぶ","喜ぶ","vui mừng"],["おこる","怒る","tức giận; mắng"],["なく","泣く","khóc"],
+    ["おどろく","驚く","ngạc nhiên"],["しんぱいする","心配する","lo lắng"],["がんばる","頑張る","cố gắng"],["あやまる","謝る","xin lỗi"],
+    ["しかる","叱る","mắng"],["いのる","祈る","cầu nguyện"],["びっくりする","","giật mình, bất ngờ"]
+  ]},
+  {t:"Tính từ", w:[
+    ["ふかい","深い","sâu"],["あさい","浅い","nông, cạn"],["にがい","苦い","đắng"],["やわらかい","柔らかい","mềm"],
+    ["こまかい","細かい","nhỏ, chi tiết"],["ただしい","正しい","đúng"],["めずらしい","珍しい","hiếm, lạ"],["きびしい","厳しい","nghiêm khắc; khắc nghiệt"],
+    ["かなしい","悲しい","buồn"],["さびしい","寂しい","cô đơn"],["こわい","怖い","đáng sợ"],["はずかしい","恥ずかしい","xấu hổ"],
+    ["うつくしい","美しい","đẹp"],["すばらしい","素晴らしい","tuyệt vời"],["ひどい","","tệ hại; quá đáng"],["しんせつ","親切","tốt bụng"],
+    ["ていねい","丁寧","lịch sự, cẩn thận"],["まじめ","真面目","nghiêm túc"],["ねっしん","熱心","nhiệt tình"],["だいじ","大事","quan trọng"],
+    ["ひつよう","必要","cần thiết"],["ふくざつ","複雑","phức tạp"],["ふべん","不便","bất tiện"],["きけん","危険","nguy hiểm"],
+    ["ざんねん","残念","đáng tiếc"],["むり","無理","vô lý; quá sức"]
+  ]},
+  {t:"Thời gian và tần suất", w:[
+    ["さいきん","最近","gần đây"],["こんど","今度","lần này; lần tới"],["こんや","今夜","tối nay"],["むかし","昔","ngày xưa"],
+    ["ひるやすみ","昼休み","giờ nghỉ trưa"],["さっき","","lúc nãy"],["しばらく","","một lát"],["たいてい","大抵","thường thường"],
+    ["ぜんぜん","全然","hoàn toàn không"],["かならず","必ず","nhất định"],["そろそろ","","sắp, cũng đến lúc"],["やっと","","cuối cùng cũng"]
+  ]},
+  {t:"Trạng từ và từ nối", w:[
+    ["とくに","特に","đặc biệt là"],["ぜひ","是非","nhất định (mong muốn)"],["きっと","","chắc chắn"],["はっきり","","rõ ràng"],
+    ["ほとんど","","hầu như"],["もちろん","","tất nhiên"],["もし","","nếu"],["だから","","cho nên"],
+    ["それに","","hơn nữa"],["それで","","vì vậy"],["たとえば","例えば","ví dụ"],["まず","","trước hết"],
+    ["すると","","thế rồi"],["または","","hoặc là"]
+  ]}
+];
+document.getElementById("vocabN4Wrap").innerHTML = vocabN4.map(g=>`
   <div class="vocab-group">
     <h4>${g.t}</h4>
     <div class="vocab-grid">
